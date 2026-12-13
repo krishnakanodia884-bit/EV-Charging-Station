@@ -1,0 +1,64 @@
+[
+  {
+    "source_name": "Open Charge Map (OCM v3)",
+    "source_key": "open_charge_map",
+    "url": "https://api.openchargemap.io/v3/poi/",
+    "unit": "station",
+    "licence": "CC BY 4.0",
+    "count": 167,
+    "status": "observed_cached_or_live",
+    "retrieved_at": "2026-12-10T06:00:56.097843+00:00"
+  },
+  {
+    "source_name": "OpenStreetMap Overpass",
+    "source_key": "openstreetmap",
+    "url": "https://overpass-api.de/api/interpreter",
+    "unit": "station",
+    "licence": "ODbL",
+    "count": 91,
+    "status": "observed_cached_or_live",
+    "retrieved_at": "2026-12-10T06:00:56.097843+00:00"
+  },
+  {
+    "source_name": "Official MHI / BEE Consolidated List (EV_PCS_Data_29277.pdf)",
+    "source_key": "mhi_official_pdf",
+    "url": "EV_OOP_Project/EV_PCS_Data_29277.pdf",
+    "unit": "station / connector",
+    "licence": "Public Govt PDF",
+    "count": 4177,
+    "connector_count": 6309,
+    "psu_utility_stations": 1419,
+    "status": "observed_pdf",
+    "retrieved_at": "2026-12-10T06:00:56.097843+00:00"
+  },
+  {
+    "source_name": "BEE EV Yatra Portal",
+    "source_key": "bee_ev_yatra",
+    "url": "https://evyatra.beeindia.gov.in/",
+    "unit": "station",
+    "licence": "Public Govt Portal (MoP/BEE)",
+    "retrieved_at": "2026-12-10T06:00:56.052637+00:00",
+    "status": "unavailable_offline_fallback_mhi_pdf",
+    "count": 0
+  },
+  {
+    "source_name": "data.gov.in EV PCS Open Data API",
+    "source_key": "datagovin_pcs",
+    "url": "https://www.data.gov.in/",
+    "unit": "station",
+    "licence": "NDSAP Open Govt Data",
+    "retrieved_at": "2026-12-10T06:00:56.059832+00:00",
+    "status": "unavailable_no_api_key_fallback_mhi",
+    "count": 0
+  },
+  {
+    "source_name": "BHEL EV Charging Network List",
+    "source_key": "bhel_pcs",
+    "url": "https://www.bhel.com/",
+    "unit": "station",
+    "licence": "Public PSU Disclosure",
+    "retrieved_at": "2026-12-10T06:00:56.059832+00:00",
+    "status": "unavailable_offline_fallback_mhi_psu",
+    "count": 0
+  }
+]

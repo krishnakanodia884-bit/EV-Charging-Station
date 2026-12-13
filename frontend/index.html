@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>EV Infra Map India — Geospatial Planning Platform</title>
+  <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --bg-app: #f4f7fb;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-card: rgba(248, 250, 252, 0.85);
+      --bg-input: #ffffff;
+      --border: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --primary: #2563eb;
+      --primary-soft: rgba(37, 99, 235, 0.10);
+      --teal: #14b8a6;
+      --green: #22c55e;
+      --orange: #f97316;
+      --red: #ef4444;
+      --purple: #8b5cf6;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --glow: 0 4px 14px rgba(37, 99, 235, 0.25);
+      --popup-bg: rgba(255, 255, 255, 0.96);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #050a18;
+      --bg-surface: rgba(13, 22, 42, 0.72);
+      --bg-card: rgba(19, 31, 58, 0.65);
+      --bg-input: rgba(8, 15, 32, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --teal: #14b8a6;
+      --green: #22c55e;
+      --orange: #f97316;
+      --red: #ef4444;
+      --purple: #8b5cf6;
+      --shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
+      --glow: 0 4px 18px rgba(59, 130, 246, 0.38);
+      --popup-bg: rgba(10, 18, 36, 0.92);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", system-ui, -apple-system, sans-serif; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      background: var(--bg-app);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px 16px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    [data-theme="dark"] body {
+      background: radial-gradient(circle at 14% 8%, rgba(59, 130, 246, 0.18), transparent 36%),
+                  radial-gradient(circle at 86% 88%, rgba(20, 184, 166, 0.12), transparent 38%),
+                  #050a18;
+    }
+
+    .topbar, .kpi-card, .panel, .map-card, .mini-card, .full-card, footer.foot, .map-legend, .map-mode-switch, .hover-tip {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .prov-badge {
+      display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px;
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase;
+    }
+    .prov-obs { background: rgba(34, 197, 94, 0.14); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.28); }
+    .prov-mod { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.30); }
+    .prov-syn { background: rgba(249, 115, 22, 0.14); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.30); }
+
+    /* TOP NAVBAR */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 18px; box-shadow: var(--shadow); width: 100%;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #14b8a6);
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1rem; box-shadow: var(--glow);
+    }
+    .brand-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-title span { color: var(--primary); }
+    .brand-sub { font-size: 0.72rem; color: var(--text-secondary); }
+
+    .nav-pills { display: flex; align-items: center; gap: 8px; }
+    .nav-pill {
+      background: transparent; border: none; color: var(--text-secondary); padding: 8px 18px;
+      border-radius: 10px; font-size: 0.84rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover { color: var(--text-primary); background: var(--primary-soft); }
+    .nav-pill.active { background: var(--primary); color: #fff; box-shadow: var(--glow); }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .search-wrap { position: relative; }
+    .search-input {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);
+      border-radius: 10px; padding: 8px 12px 8px 32px; font-size: 0.8rem; width: 220px; outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .search-ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 0.82rem; pointer-events: none; }
+
+    .theme-btn {
+      width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text-primary); cursor: pointer; font-size: 1rem;
+      display: grid; place-items: center;
+    }
+    .theme-btn:hover { border-color: var(--primary); }
+
+    /* KPI ROW */
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .kpi-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; box-shadow: var(--shadow);
+    }
+    .kpi-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .kpi-ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0; }
+    .ico-blue { background: rgba(37, 99, 235, 0.14); color: #2563eb; }
+    .ico-green { background: rgba(34, 197, 94, 0.14); color: #22c55e; }
+    .ico-purple { background: rgba(139, 92, 246, 0.14); color: #8b5cf6; }
+    .ico-orange { background: rgba(249, 115, 22, 0.14); color: #f97316; }
+
+    .kpi-val { font-size: 1.2rem; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-lbl { font-size: 0.72rem; color: var(--text-secondary); margin-top: 3px; }
+    .kpi-spark { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+    .kpi-delta { font-size: 0.7rem; font-weight: 700; color: var(--green); }
+
+    /* EXPLORE VIEW (3-COLUMN WORKSPACE) */
+    .view-section { display: none; flex: 1; min-height: 0; }
+    .view-section.active { display: flex; flex-direction: column; flex: 1; }
+
+    .workspace {
+      display: grid; grid-template-columns: 280px 1fr 275px; gap: 12px;
+      flex: 1; min-height: 550px; transition: grid-template-columns 0.18s ease;
+    }
+    .workspace.sidebar-collapsed { grid-template-columns: 50px 1fr 275px; }
+    .panel.left-panel.collapsed { padding: 10px 6px; align-items: center; overflow: hidden; }
+    .panel.left-panel.collapsed > *:not(.sidebar-collapse-bar) { display: none; }
+    .sidebar-collapse-bar { display: flex; justify-content: space-between; align-items: center; }
+    .collapse-btn {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);
+      border-radius: 7px; padding: 3px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .collapse-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+
+    .sec-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 9px; }
+    .sec-head h3 { font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .link-btn { background: none; border: none; color: var(--primary); font-size: 0.73rem; font-weight: 600; cursor: pointer; }
+
+    .layer-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; margin: 7px 0; }
+    .layer-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .layer-row input[type="checkbox"] { accent-color: var(--primary); width: 15px; height: 15px; cursor: pointer; }
+    .mini-grad { width: 68px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #2563eb, #14b8a6, #facc15, #f97316, #ef4444); }
+
+    select, input[type="number"] {
+      width: 100%; background: var(--bg-input); color: var(--text-primary);
+      border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: 0.78rem; outline: none;
+    }
+
+    .seg-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px; }
+    .seg-pill {
+      background: var(--bg-input); border: 1px solid var(--border); color: var(--text-secondary);
+      border-radius: 7px; padding: 6px 4px; font-size: 0.72rem; font-weight: 600; cursor: pointer; text-align: center;
+    }
+    .seg-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .limit-pills { display: inline-flex; align-items: center; gap: 4px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
+    .limit-pill {
+      background: transparent; border: none; color: var(--text-secondary); border-radius: 6px;
+      padding: 4px 9px; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+    }
+    .limit-pill.active { background: var(--primary); color: #fff; }
+    .btn-primary:disabled { opacity: 0.65; cursor: wait; }
+
+    .slider-item { margin: 8px 0; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 0.74rem; margin-bottom: 3px; }
+    .slider-val {
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 5px;
+      padding: 1px 6px; font-size: 0.71rem; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    .cr-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 5px 8px; border-radius: 8px;
+      background: rgba(34, 197, 94, 0.14); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.3);
+      text-align: center; margin-top: 6px;
+    }
+
+    /* CENTER MAP & CHARTS */
+    .center-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .map-card {
+      position: relative; flex: 1; min-height: 360px; background: var(--bg-surface);
+      border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    #map { width: 100%; height: 100%; }
+
+    .map-mode-switch {
+      position: absolute; top: 12px; left: 12px; z-index: 6; display: inline-flex;
+      background: var(--popup-bg); border: 1px solid var(--border); border-radius: 10px; padding: 3px; box-shadow: var(--shadow);
+    }
+    .map-mode-btn {
+      border: none; background: transparent; color: var(--text-secondary); padding: 6px 13px;
+      border-radius: 7px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .map-mode-btn.active { background: var(--primary); color: #fff; }
+
+    #offline_pill {
+      display: none; position: absolute; top: 14px; left: 170px; z-index: 6;
+      background: rgba(249, 115, 22, 0.18); color: var(--orange); border: 1px solid var(--orange);
+      padding: 5px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700;
+    }
+
+    .map-legend {
+      position: absolute; bottom: 14px; left: 14px; z-index: 6; background: var(--popup-bg);
+      border: 1px solid var(--border); border-radius: 11px; padding: 10px 13px; min-width: 220px;
+      font-size: 0.72rem; box-shadow: var(--shadow);
+    }
+    .map-legend h4 { font-size: 0.74rem; font-weight: 700; margin-bottom: 6px; }
+    .legend-bar { height: 9px; border-radius: 5px; margin-bottom: 5px; }
+    .legend-ticks { display: flex; justify-content: space-between; color: var(--text-secondary); font-size: 0.68rem; }
+    .legend-dot-row { display: flex; align-items: center; gap: 7px; margin-top: 6px; color: var(--text-secondary); }
+    .dot-p { width: 9px; height: 9px; border-radius: 50%; background: var(--purple); border: 1.5px solid #fff; display: inline-block; }
+    .line-r { width: 14px; height: 3px; background: var(--red); border-radius: 2px; display: inline-block; }
+
+    #hover_tip {
+      display: none; position: absolute; z-index: 15; pointer-events: none;
+      background: var(--popup-bg); border: 1px solid var(--border); border-radius: 11px;
+      padding: 10px 13px; font-size: 0.76rem; line-height: 1.5; box-shadow: var(--shadow); min-width: 215px;
+    }
+    .tip-title { font-size: 0.88rem; font-weight: 800; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-bottom: 5px; }
+
+    .bottom-charts { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 12px; height: 185px; flex-shrink: 0; }
+    .mini-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden;
+    }
+    .mini-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.76rem; font-weight: 700; }
+
+    .bar-item { display: flex; align-items: center; gap: 8px; font-size: 0.74rem; margin: 4px 0; cursor: pointer; padding: 2px 4px; border-radius: 5px; }
+    .bar-item:hover { background: var(--primary-soft); }
+    .bar-lbl { width: 105px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-track { flex: 1; height: 8px; background: var(--bg-card); border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 4px; }
+
+    /* RIGHT INSPECTOR */
+    .stat-line { display: flex; justify-content: space-between; font-size: 0.78rem; padding: 5px 0; border-bottom: 1px dashed var(--border); }
+    .stat-line:last-of-type { border-bottom: none; }
+    .stat-line span { color: var(--text-secondary); }
+    .pill-tag { font-size: 0.68rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+    .tag-high { background: rgba(239, 68, 68, 0.16); color: var(--red); }
+    .tag-med { background: rgba(249, 115, 22, 0.16); color: var(--orange); }
+    .tag-low { background: rgba(34, 197, 94, 0.16); color: var(--green); }
+
+    .insight-item {
+      display: flex; align-items: flex-start; gap: 9px; padding: 10px 11px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 11px; font-size: 0.75rem; line-height: 1.45;
+    }
+
+    /* DEDICATED ANALYTICS VIEW */
+    .analytics-grid {
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; flex: 1; min-height: 550px; align-items: start;
+    }
+    .analytics-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+    .full-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 0;
+    }
+    .analytics-grid > .full-card { height: 100%; max-height: calc(100vh - 220px); }
+    .analytics-col .full-card:first-child { flex: 0 0 auto; }
+    .analytics-col .full-card:last-child { flex: 1; max-height: 420px; }
+    .scroll-box { flex: 1; overflow-y: auto; margin-top: 8px; min-height: 0; }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+      border: none; border-radius: 8px; padding: 7px 14px; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; box-shadow: var(--glow);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.77rem; line-height: 1.35; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th {
+      color: var(--text-secondary); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em;
+      text-transform: uppercase; position: sticky; top: 0; background: var(--bg-surface); white-space: nowrap; z-index: 2;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tbody tr:nth-child(even) { background: rgba(148, 163, 184, 0.04); }
+    tr.hoverable:hover { background: var(--primary-soft); cursor: pointer; }
+    .cat-pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 600;
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary); white-space: nowrap;
+    }
+    .site-name-cell { font-weight: 600; color: var(--text-primary); min-width: 150px; }
+
+    /* FOOTER WITH METHODOLOGY + EXPORTS */
+    footer.foot {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 9px 16px; font-size: 0.74rem; color: var(--text-secondary); box-shadow: var(--shadow);
+    }
+    .foot-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .foot-btn {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);
+      border-radius: 8px; padding: 5px 11px; font-size: 0.73rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .foot-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    @media (max-width: 1120px) {
+      body { padding: 10px; gap: 10px; }
+      .workspace, .analytics-grid { grid-template-columns: minmax(0, 1fr); min-height: auto; width: 100%; flex: 0 0 auto; }
+      .panel, .center-col, .full-card, .mini-card, .kpi-card, .analytics-col { min-width: 0; width: 100%; max-width: 100%; }
+      .analytics-col, .analytics-grid > .full-card, .analytics-col .full-card:last-child { flex: 0 0 auto; height: auto; max-height: none; }
+      .analytics-grid .full-card { flex: 0 0 auto; }
+      .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bottom-charts { grid-template-columns: minmax(0, 1fr); height: auto; }
+      .map-card { min-height: 360px; height: 52vh; }
+      .scroll-box { flex: 0 1 auto; max-height: 420px; overflow-x: auto; }
+    }
+
+    @media (max-width: 768px) {
+      .topbar { padding: 10px 12px; gap: 10px; }
+      .brand { flex: 1 1 auto; min-width: 0; }
+      .nav-pills { order: 3; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .nav-pill { justify-content: center; width: 100%; }
+      .nav-right { order: 2; width: 100%; display: flex; align-items: center; gap: 8px; }
+      .search-wrap { flex: 1; min-width: 0; }
+      .search-input { width: 100%; }
+      .kpi-row { grid-template-columns: minmax(0, 1fr); }
+      .map-legend { min-width: 175px; padding: 8px 10px; font-size: 0.66rem; }
+      #offline_pill { top: 54px; left: 12px; }
+      footer.foot { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <div>
+        <div class="brand-title">EV Infra Map <span>India</span></div>
+        <div class="brand-sub" id="brand_sub">Maharashtra · 35 Districts · 58 RTOs</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div class="nav-pills">
+        <button class="nav-pill active" id="nav_explore" type="button">🗺 Explore</button>
+        <button class="nav-pill" id="nav_analytics" type="button">📊 Analytics</button>
+      </div>
+      <div class="limit-pills" id="state_pills" title="Switch State Dataset">
+        <button class="limit-pill active" type="button" data-state="maharashtra">Maharashtra</button>
+        <button class="limit-pill" type="button" data-state="karnataka">Karnataka</button>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input id="district_search" class="search-input" list="district_datalist" placeholder="Search district..." />
+        <datalist id="district_datalist"></datalist>
+      </div>
+      <button id="theme_toggle" class="theme-btn" type="button" title="Toggle Dark / Light Mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- 4 TOP KPI CARDS -->
+  <section class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-left">
+        <div class="kpi-ico ico-blue">🚗</div>
+        <div>
+          <div class="kpi-val" id="kpi_evs">682,537</div>
+          <div class="kpi-lbl">Total EVs <span class="prov-badge prov-obs" id="kpi_ev_badge">Observed</span></div>
+        </div>
+      </div>
+      <div class="kpi-spark">
+        <svg width="64" height="22" viewBox="0 0 64 22"><path d="M2,19 Q18,17 28,12 T46,7 T62,2" fill="none" stroke="#3b82f6" stroke-width="2.2"/></svg>
+        <span class="kpi-delta" id="kpi_rto_sub">58 RTOs</span>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-left">
+        <div class="kpi-ico ico-green">⛽</div>
+        <div>
+          <div class="kpi-val" id="kpi_stations">3,788</div>
+          <div class="kpi-lbl">Public Stations <span class="prov-badge prov-obs">Observed</span></div>
+        </div>
+      </div>
+      <div class="kpi-spark">
+        <svg width="64" height="22" viewBox="0 0 64 22"><path d="M2,19 L18,16 L32,13 L48,8 L62,3" fill="none" stroke="#22c55e" stroke-width="2.2"/></svg>
+        <span class="kpi-delta" id="kpi_chargers_sub">Chargers</span>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-left">
+        <div class="kpi-ico ico-purple">📈</div>
+        <div>
+          <div class="kpi-val" id="kpi_fy30_evs">1.50M</div>
+          <div class="kpi-lbl"><span id="kpi_fy30_lbl">FY2030 EVs (Baseline)</span> <span class="prov-badge prov-mod">Modelled</span></div>
+        </div>
+      </div>
+      <div class="kpi-spark">
+        <svg width="64" height="22" viewBox="0 0 64 22"><path d="M2,19 Q22,17 36,11 T62,2" fill="none" stroke="#8b5cf6" stroke-width="2.2"/></svg>
+        <span class="kpi-delta" style="color:#8b5cf6;">6.7% MAPE</span>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-left">
+        <div class="kpi-ico ico-orange">🏆</div>
+        <div>
+          <div class="kpi-val" id="kpi_top_dist">Loading...</div>
+          <div class="kpi-lbl">Top Priority District <span class="prov-badge prov-syn">AHP+Grid</span></div>
+        </div>
+      </div>
+      <div class="kpi-spark">
+        <svg width="64" height="22" viewBox="0 0 64 22"><path d="M2,17 L20,15 L36,9 L50,11 L62,2" fill="none" stroke="#f97316" stroke-width="2.2"/></svg>
+        <span class="kpi-delta" style="color:#f97316;">CR 0.0074</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 1: EXPLORE -->
+  <main id="view-explore" class="view-section active">
+    <section class="workspace" id="explore_workspace">
+      <!-- LEFT CONTROLS -->
+      <aside class="panel left-panel" id="left_panel">
+        <div class="sidebar-collapse-bar">
+          <span style="font-size:0.72rem;font-weight:700;color:var(--text-secondary);">CONTROLS</span>
+          <button id="toggle_sidebar_btn" class="collapse-btn" type="button" title="Collapse/Expand Controls">◀ Hide</button>
+        </div>
+        <div class="sec-card">
+          <div class="sec-head">
+            <h3>📍 Map Layers</h3>
+            <button id="reset_layers_btn" class="link-btn" type="button">↺ Reset</button>
+          </div>
+          <div class="layer-row">
+            <label><input id="choropleth_toggle" type="checkbox" checked /> Gap Score Map</label>
+            <div class="mini-grad"></div>
+          </div>
+          <div class="layer-row">
+            <label><input id="corridors_toggle" type="checkbox" checked /> NH Corridors</label>
+          </div>
+          <div class="layer-row">
+            <label><input id="sites_toggle" type="checkbox" checked /> MCLP Sites</label>
+          </div>
+          <div class="layer-row">
+            <label><input id="chg_toggle" type="checkbox" /> Master Chargers</label>
+          </div>
+          <div class="layer-row">
+            <label><input id="h3_toggle" type="checkbox" /> H3 Urban Grid</label>
+          </div>
+          <div class="layer-row">
+            <label><input id="tata_toggle" type="checkbox" /> Tata Validation</label>
+          </div>
+        </div>
+
+        <div class="sec-card">
+          <div class="sec-head"><h3>🛡 Policy &amp; Scenario</h3></div>
+          <select id="norm">
+            <option value="2024" selected>MoP 2024 (1×1 km · 20 km NH)</option>
+            <option value="2022">MoP 2022 (3×3 km · 25 km NH)</option>
+          </select>
+          <div class="seg-pills">
+            <button class="seg-pill" data-scen="conservative" type="button">Conservative</button>
+            <button class="seg-pill active" data-scen="baseline" type="button">Baseline</button>
+            <button class="seg-pill" data-scen="accelerated" type="button">Accelerated</button>
+          </div>
+        </div>
+
+        <div class="sec-card">
+          <div class="sec-head">
+            <h3>⚖ AHP Weights</h3>
+            <button id="reset_ahp_btn" class="link-btn" type="button">Reset</button>
+          </div>
+          <div class="slider-item"><div class="slider-head"><span>Supply-Demand (A)</span><span class="slider-val" id="v_wa">0.37</span></div><input id="w_a" type="range" min="0" max="1" step="0.02" value="0.37" /></div>
+          <div class="slider-item"><div class="slider-head"><span>Urban Grid (B)</span><span class="slider-val" id="v_wb">0.21</span></div><input id="w_b" type="range" min="0" max="1" step="0.02" value="0.21" /></div>
+          <div class="slider-item"><div class="slider-head"><span>NH Corridors (C)</span><span class="slider-val" id="v_wc">0.18</span></div><input id="w_c" type="range" min="0" max="1" step="0.02" value="0.18" /></div>
+          <div class="slider-item"><div class="slider-head"><span>Traffic &amp; Density</span><span class="slider-val" id="v_we">0.10</span></div><input id="w_e" type="range" min="0" max="1" step="0.02" value="0.10" /></div>
+          <div class="slider-item"><div class="slider-head"><span>Population Scale</span><span class="slider-val" id="v_wp">0.09</span></div><input id="w_p" type="range" min="0" max="1" step="0.02" value="0.09" /></div>
+          <div class="slider-item"><div class="slider-head"><span>Grid Proxy</span><span class="slider-val" id="v_wg">0.05</span></div><input id="w_g" type="range" min="0" max="1" step="0.02" value="0.05" /></div>
+          <div class="cr-badge">AHP Consistency Ratio: 0.0074</div>
+        </div>
+      </aside>
+
+      <!-- CENTER MAP + BOTTOM CHARTS -->
+      <div class="center-col">
+        <div class="map-card">
+          <div class="map-mode-switch">
+            <button id="btn_basemap" class="map-mode-btn active" type="button">🗺 Map</button>
+            <button id="btn_satellite" class="map-mode-btn" type="button">🛰 Satellite</button>
+          </div>
+          <div id="offline_pill">OFFLINE SNAPSHOT</div>
+          <div id="hover_tip"></div>
+          <div id="map"></div>
+
+          <div class="map-legend">
+            <h4>AHP Composite Gap Score</h4>
+            <div class="legend-bar" style="background:linear-gradient(90deg,#2563eb 0%,#14b8a6 28%,#22c55e 52%,#facc15 72%,#f97316 86%,#ef4444 100%);"></div>
+            <div class="legend-ticks"><span>0 (Low)</span><span>50</span><span>100 (Critical)</span></div>
+            <div class="legend-dot-row"><span class="dot-p"></span> MCLP Recommended Site</div>
+            <div class="legend-dot-row"><span class="line-r"></span> NH Corridor Gap <span id="corr_legend_badge" class="prov-badge prov-mod">Modelled geometry</span></div>
+          </div>
+        </div>
+
+        <div class="bottom-charts">
+          <div class="mini-card">
+            <div class="mini-card-head">
+              <span>Top 5 Priority Districts</span>
+              <span style="font-size:0.68rem;color:var(--text-secondary);">Hover → Map</span>
+            </div>
+            <div id="top5_bars" style="flex:1;overflow-y:auto;"></div>
+          </div>
+
+          <div class="mini-card">
+            <div class="mini-card-head">
+              <span>FY2030 EV Growth Trend</span>
+              <span style="font-size:0.68rem;color:#8b5cf6;">Cons · Base · Acc</span>
+            </div>
+            <div id="trend_svg_wrap" style="flex:1;display:flex;align-items:center;justify-content:center;"></div>
+          </div>
+
+          <div class="mini-card">
+            <div class="mini-card-head">
+              <span>Chargers by Region</span>
+              <span style="font-size:0.68rem;color:var(--text-secondary);">Observed</span>
+            </div>
+            <div id="region_donut_wrap" style="flex:1;display:flex;align-items:center;gap:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT INSPECTOR & KEY INSIGHTS -->
+      <aside class="panel">
+        <div class="sec-card">
+          <div class="sec-head">
+            <h3 id="insp_name">📊 Maharashtra</h3>
+            <span class="pill-tag tag-high" id="insp_badge">Hover Map</span>
+          </div>
+          <div class="stat-line"><span>AHP Gap Score</span><strong id="insp_score">-</strong></div>
+          <div class="stat-line"><span>Total EVs</span><strong id="insp_evs">-</strong></div>
+          <div class="stat-line"><span>Public Stations</span><strong id="insp_stns">-</strong></div>
+          <div class="stat-line"><span>MoP Compliance</span><strong id="insp_comp">-</strong></div>
+          <div class="stat-line"><span>FY30 Chargers Need</span><strong id="insp_fy30">-</strong></div>
+          <div id="insp_recs" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:0.74rem;line-height:1.5;"></div>
+        </div>
+
+        <div class="sec-head" style="margin-bottom:0;"><h3>💡 Key Insights</h3></div>
+        <div id="insights_list" style="display:flex;flex-direction:column;gap:9px;"></div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- VIEW 2: DEDICATED ANALYTICS WORKSPACE -->
+  <main id="view-analytics" class="view-section">
+    <section class="analytics-grid">
+      <div class="full-card">
+        <div class="sec-head">
+          <h3>📊 All 35 Districts — Gap Ranking &amp; FY2030 Requirements</h3>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.72rem;color:var(--text-secondary);" id="analytics_meta">Sorted by Live AHP Score</span>
+            <div class="limit-pills" id="rank_limit_pills">
+              <button class="limit-pill" type="button" data-limit="10">Top 10</button>
+              <button class="limit-pill" type="button" data-limit="20">Top 20</button>
+              <button class="limit-pill active" type="button" data-limit="all">All</button>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th><th>District</th><th class="num">Total EVs</th><th class="num">PCDE Load</th><th class="num">Stations</th>
+                <th class="num">2022 Norm</th><th class="num">2024 Norm</th><th class="num">Gap Score</th><th class="num">FY30 Need</th>
+              </tr>
+            </thead>
+            <tbody id="analytics_rank_tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="analytics-col">
+        <div class="full-card">
+          <div class="sec-head">
+            <h3>🛣 NH Corridor Spacing Audit (EPSG:32643)</h3>
+            <span style="font-size:0.72rem;color:var(--text-secondary);">25 km (2022) · 20 km (2024)</span>
+          </div>
+          <div class="scroll-box">
+            <table>
+              <thead>
+                <tr><th>Corridor</th><th class="num">Length</th><th class="num">Stations</th><th class="num">Max Gap</th><th class="num">2024 Norm</th><th>Source</th></tr>
+              </thead>
+              <tbody id="analytics_corr_tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="full-card">
+          <div class="sec-head">
+            <h3>📍 MCLP Site Optimiser (ILP)</h3>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <select id="opt_area" style="width:136px;padding:5px 8px;">
+                <option value="state|" selected>All Maharashtra</option>
+                <option value="city|Pune">Pune Metro</option>
+                <option value="city|Mumbai">Mumbai MMR</option>
+                <option value="city|Nagpur">Nagpur</option>
+                <option value="corridor|">NH Corridors</option>
+              </select>
+              <div class="limit-pills" id="opt_limit_pills">
+                <button class="limit-pill" type="button" data-budget="10">Top 10</button>
+                <button class="limit-pill" type="button" data-budget="20">Top 20</button>
+                <button class="limit-pill active" type="button" data-budget="35">Top 35</button>
+                <button class="limit-pill" type="button" data-budget="150">All</button>
+              </div>
+              <button id="run_opt_btn" class="btn-primary" type="button">Optimise</button>
+            </div>
+          </div>
+          <div class="scroll-box">
+            <table>
+              <thead><tr><th>Rank</th><th>Recommended Site</th><th>Facility Type</th><th>District</th><th class="num">Demand Cov.</th></tr></thead>
+              <tbody id="analytics_sites_tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER WITH METHODOLOGY + ALL EXPORTS -->
+  <footer class="foot">
+    <span>Data: VAHAN (58 RTOs, Observed) · OCM + OSM + MHI PDF (Observed) · PCDE &amp; Forecast (Modelled) · Grid Proxy (Synthetic)</span>
+    <div class="foot-actions">
+      <a class="foot-btn" href="/docs/methodology" target="_blank">ⓘ Methodology</a>
+      <button id="share_link_btn" class="foot-btn" type="button">↗ Copy scenario link</button>
+      <button id="export_csv_btn" class="foot-btn" type="button">⬇ CSV</button>
+      <button id="export_xlsx_btn" class="foot-btn" type="button">⬇ XLSX</button>
+      <button id="export_gj_btn" class="foot-btn" type="button">⬇ GeoJSON</button>
+      <button id="export_pdf_btn" class="foot-btn" type="button">⬇ PDF Report</button>
+      <span id="share_status" role="status" aria-live="polite"></span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const s = document.createElement("script");
+      s.src = window.location.protocol === "file:" ? "../snapshot/offline_snapshot.js" : "/offline_snapshot.js";
+      s.async = false;
+      document.head.appendChild(s);
+    })();
+  </script>
+  <script type="module">
+    const STOPS = [[0, "#2563eb"], [28, "#14b8a6"], [52, "#22c55e"], [72, "#facc15"], [86, "#f97316"], [100, "#ef4444"]];
+    const AHP_DEFAULTS = { w_a: 0.37, w_b: 0.21, w_c: 0.18, w_e: 0.10, w_p: 0.09, w_g: 0.05 };
+    const STATE_META = {
+      maharashtra: {
+        name: "Maharashtra",
+        center: [76.5, 19.65],
+        zoom: 5.85,
+        sub: "Maharashtra · 35 Districts · 58 RTOs",
+        evBadge: "Observed",
+        evBadgeClass: "prov-obs",
+        rtoSub: "58 RTOs",
+        svgBbox: [72.4, 81.1, 15.5, 22.2],
+        areas: [["state|", "All Maharashtra"], ["city|Pune", "Pune Metro"], ["city|Mumbai", "Mumbai MMR"], ["city|Nagpur", "Nagpur"], ["corridor|", "NH Corridors"]],
+      },
+      karnataka: {
+        name: "Karnataka",
+        center: [76.2, 14.9],
+        zoom: 5.85,
+        sub: "Karnataka Transfer · 29 Districts · ADM2",
+        evBadge: "Modelled",
+        evBadgeClass: "prov-mod",
+        rtoSub: "29 ADM2",
+        svgBbox: [73.9, 78.7, 11.4, 18.6],
+        areas: [["state|", "All Karnataka"], ["city|Bangalore", "Bengaluru"], ["city|Mysore", "Mysuru"], ["city|Dharwad", "Hubballi-Dharwad"], ["corridor|", "NH Corridors"]],
+      },
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const VALID_SCENARIOS = new Set(["conservative", "baseline", "accelerated"]);
+    let isOfflineMode = urlParams.get("demo") === "offline" || window.location.protocol === "file:";
+    let currentTheme = "dark";
+    let mapMode = "basemap";
+    let activeState = urlParams.get("state") === "karnataka" ? "karnataka" : "maharashtra";
+    let activeScenario = VALID_SCENARIOS.has(urlParams.get("scenario")) ? urlParams.get("scenario") : "baseline";
+    let rankLimit = "all";
+    let optBudget = 35;
+    let sortedDistricts = [];
+    let usingSvgFallback = false;
+
+    const CAT_LABELS = {
+      municipal_parking: "Municipal Parking",
+      public_fuel_outlet: "Fuel Outlet",
+      railway_metro_station: "Metro / Rail",
+      bus_depot: "Bus Depot",
+      highway_wayside_amenity: "Wayside Hub",
+      toll_plaza: "Toll Plaza",
+    };
+
+    function formatCategoryLabel(cat) {
+      return CAT_LABELS[cat] || String(cat || "").replaceAll("_", " ").replace(/\b\w/g, (m) => m.toUpperCase());
+    }
+
+    function formatSiteName(raw) {
+      let s = String(raw || "")
+        .replace(/\s*\([0-9a-f]{4,8}\)\s*$/i, "")
+        .replace(/,\s*City=[A-Za-z0-9_-]+/gi, "")
+        .replace(/\s*,\s*,+/g, ",")
+        .replace(/^[,\s]+|[,\s]+$/g, "");
+      if (s && s === s.toUpperCase() && s.length > 18) {
+        s = s.toLowerCase().replace(/\b\w/g, (m) => m.toUpperCase());
+      }
+      return s.length > 46 ? `${s.slice(0, 44).trim()}…` : s;
+    }
+
+    function formatCorridorName(ref) {
+      return ref === "NE-6_Samruddhi" ? "Samruddhi Exp. (NE-6)" : String(ref || "").replaceAll("_", " ");
+    }
+    let maplibregl = null;
+    let map = null;
+    let offlineBundle = null;
+    let cachedDistricts = null;
+    let cachedChargers = null;
+    let cachedCorridors = null;
+    let cachedCorridorSummary = [];
+    let cachedH3 = null;
+    let cachedSites = null;
+    let cachedTata = null;
+    let hoveredDistrictId = null;
+
+    const els = {
+      wa: document.getElementById("w_a"), wb: document.getElementById("w_b"), wc: document.getElementById("w_c"),
+      we: document.getElementById("w_e"), wp: document.getElementById("w_p"), wg: document.getElementById("w_g"),
+      norm: document.getElementById("norm"),
+      chgToggle: document.getElementById("chg_toggle"),
+      choroToggle: document.getElementById("choropleth_toggle"),
+      corrToggle: document.getElementById("corridors_toggle"),
+      sitesToggle: document.getElementById("sites_toggle"),
+      h3Toggle: document.getElementById("h3_toggle"),
+      tataToggle: document.getElementById("tata_toggle"),
+      themeBtn: document.getElementById("theme_toggle"),
+    };
+    const weightInputs = {
+      w_a: els.wa, w_b: els.wb, w_c: els.wc,
+      w_e: els.we, w_p: els.wp, w_g: els.wg,
+    };
+
+    const requestedNorm = urlParams.get("norm");
+    if (requestedNorm === "2022" || requestedNorm === "2024") els.norm.value = requestedNorm;
+    for (const key of Object.keys(AHP_DEFAULTS)) {
+      const requestedWeight = Number(urlParams.get(key));
+      if (urlParams.has(key) && Number.isFinite(requestedWeight) && requestedWeight >= 0 && requestedWeight <= 1) {
+        weightInputs[key].value = String(requestedWeight);
+      }
+    }
+    if (Object.values(weightInputs).every((input) => Number(input.value) === 0)) {
+      Object.entries(AHP_DEFAULTS).forEach(([key, value]) => { weightInputs[key].value = String(value); });
+    }
+    document.querySelectorAll("#state_pills .limit-pill").forEach((button) => {
+      button.classList.toggle("active", button.dataset.state === activeState);
+    });
+    document.querySelectorAll(".seg-pill").forEach((button) => {
+      button.classList.toggle("active", button.dataset.scen === activeScenario);
+    });
+
+    function getShareUrl() {
+      const url = new URL(window.location.href);
+      const params = url.searchParams;
+      params.set("state", activeState);
+      params.set("scenario", activeScenario);
+      params.set("norm", els.norm.value);
+      Object.entries(weightInputs).forEach(([key, input]) => params.set(key, input.value));
+      return url;
+    }
+
+    function syncShareUrl() {
+      window.history.replaceState(null, "", getShareUrl());
+    }
+
+    function makeMapStyle(theme, mode) {
+      const isDark = theme === "dark";
+      const tiles = mode === "satellite"
+        ? ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"]
+        : ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"];
+      const paint = mode === "satellite"
+        ? { "raster-opacity": 0.92 }
+        : (isDark
+          ? { "raster-opacity": 0.72, "raster-brightness-max": 0.42, "raster-saturation": -0.75, "raster-contrast": 0.2 }
+          : { "raster-opacity": 0.88 });
+      return {
+        version: 8,
+        sources: { basemap: { type: "raster", tiles, tileSize: 256, attribution: "© OpenStreetMap contributors / Esri" } },
+        layers: [
+          { id: "bg", type: "background", paint: { "background-color": isDark ? "#060b18" : "#eef2f6" } },
+          { id: "basemap-tiles", type: "raster", source: "basemap", paint },
+        ],
+      };
+    }
+
+    function lerpColor(val) {
+      const v = Math.max(0, Math.min(100, +val || 0));
+      for (let i = 0; i < STOPS.length - 1; i++) {
+        const [v0, c0] = STOPS[i], [v1, c1] = STOPS[i + 1];
+        if (v >= v0 && v <= v1) {
+          const t = (v - v0) / Math.max(v1 - v0, 1e-6);
+          const hex = (s) => [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+          const [r0, g0, b0] = hex(c0), [r1, g1, b1] = hex(c1);
+          return `rgb(${Math.round(r0 + t * (r1 - r0))},${Math.round(g0 + t * (g1 - g0))},${Math.round(b0 + t * (b1 - b0))})`;
+        }
+      }
+      return STOPS[STOPS.length - 1][1];
+    }
+
+    function buildFillExpr() {
+      const expr = ["interpolate", ["linear"], ["coalesce", ["get", "live_ahp_score"], 0]];
+      STOPS.forEach(([v, hex]) => expr.push(v, hex));
+      return expr;
+    }
+
+    function getWeightQuery() {
+      return new URLSearchParams({
+        w_a: els.wa.value, w_b: els.wb.value, w_c: els.wc.value,
+        w_exposure: els.we.value, w_pop: els.wp.value, w_grid: els.wg.value,
+        norm: els.norm.value, scenario: activeScenario, state: activeState,
+      }).toString();
+    }
+
+    function updateWeightReadouts() {
+      const raw = [+els.wa.value, +els.wb.value, +els.wc.value, +els.we.value, +els.wp.value, +els.wg.value];
+      const s = Math.max(raw.reduce((a, b) => a + b, 0), 1e-6);
+      ["v_wa", "v_wb", "v_wc", "v_we", "v_wp", "v_wg"].forEach((id, idx) => {
+        document.getElementById(id).textContent = (raw[idx] / s).toFixed(2);
+      });
+    }
+
+    function scoreDistrictsClientSide(rawGj) {
+      const weights = [+els.wa.value, +els.wb.value, +els.wc.value, +els.we.value, +els.wp.value, +els.wg.value];
+      const wsum = Math.max(weights.reduce((a, b) => a + b, 0), 1e-6);
+      const wn = weights.map((w) => w / wsum);
+      const norm = els.norm.value;
+      const lb = norm === "2024" ? "lens_b_2024_score" : "lens_b_2022_score";
+      const lc = norm === "2024" ? "lens_c_2024_score" : "lens_c_2022_score";
+      const cc = norm === "2024" ? "compliance_2024_pct" : "compliance_2022_pct";
+      const evc = `ev_fy30_${activeScenario}`;
+      const rqc = norm === "2024" ? `chargers_needed_fy30_2024_${activeScenario}` : `chargers_needed_fy30_${activeScenario}`;
+
+      const features = rawGj.features.map((feat, idx) => {
+        const p = { ...feat.properties };
+        const vals = [
+          +p.lens_a_score || 0, +p[lb] || 0, +p[lc] || 0,
+          +p.exposure_traffic_score || 0, +p.population_urban_score || 0, +p.grid_readiness_gap_score || 0,
+        ];
+        p.live_ahp_score = +(wn.reduce((acc, w, k) => acc + w * vals[k], 0)).toFixed(2);
+        p.active_norm = `MoP ${norm}`;
+        p.active_compliance_pct = +p[cc] || 0;
+        p.active_scenario = activeScenario.charAt(0).toUpperCase() + activeScenario.slice(1);
+        p.fy2030_projected_evs = +p[evc] || 0;
+        p.fy2030_additional_chargers = +(p[rqc] ?? p[`chargers_needed_fy30_${activeScenario}`] ?? 0);
+        return { type: "Feature", id: idx + 1, geometry: feat.geometry, properties: p };
+      });
+      const order = features.map((f, i) => [i, f.properties.live_ahp_score]).sort((a, b) => b[1] - a[1]);
+      order.forEach(([fidx], rIdx) => { features[fidx].properties.live_rank = rIdx + 1; });
+      return { type: "FeatureCollection", features };
+    }
+
+    function getOfflineStateSlice() {
+      if (!offlineBundle) return null;
+      return (offlineBundle.states && offlineBundle.states[activeState]) ? offlineBundle.states[activeState] : offlineBundle;
+    }
+
+    async function loadInitialData() {
+      if (!isOfflineMode) {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 3500);
+          const [distRes, chgRes, corrRes, siteRes, tataRes] = await Promise.all([
+            fetch(`/api/districts?${getWeightQuery()}`, { signal: ctrl.signal }),
+            fetch(`/api/chargers?state=${activeState}&limit=2000`, { signal: ctrl.signal }),
+            fetch(`/api/corridors?state=${activeState}`, { signal: ctrl.signal }),
+            fetch(`/api/sites?state=${activeState}`, { signal: ctrl.signal }),
+            fetch(`/api/tata-overlay?state=${activeState}`, { signal: ctrl.signal }),
+          ]);
+          clearTimeout(timer);
+          if (!distRes.ok) throw new Error(`HTTP ${distRes.status}`);
+          cachedDistricts = await distRes.json();
+          cachedChargers = await chgRes.json();
+          const cp = await corrRes.json();
+          cachedCorridors = cp.geojson;
+          cachedCorridorSummary = cp.summary || [];
+          cachedSites = (await siteRes.json()).geojson;
+          cachedTata = await tataRes.json();
+          return;
+        } catch (_) {
+          isOfflineMode = true;
+        }
+      }
+
+      document.getElementById("offline_pill").style.display = "block";
+      if (!offlineBundle) {
+        if (window.__OFFLINE_SNAPSHOT__) offlineBundle = window.__OFFLINE_SNAPSHOT__;
+        else {
+          for (const path of ["/offline_snapshot.json", "../snapshot/offline_snapshot.json", "./offline_snapshot.json"]) {
+            try {
+              const r = await fetch(path);
+              if (r.ok) { offlineBundle = await r.json(); break; }
+            } catch (_) {}
+          }
+        }
+      }
+
+      const slice = getOfflineStateSlice();
+      cachedDistricts = scoreDistrictsClientSide(slice.districts);
+      cachedChargers = slice.chargers;
+      cachedCorridors = slice.corridors;
+      cachedCorridorSummary = slice.corridor_summary || [];
+      cachedSites = slice.sites;
+      cachedTata = slice.tata;
+    }
+
+    function updateInspector(p) {
+      document.getElementById("insp_name").textContent = `📊 ${p.district}`;
+      const score = +p.live_ahp_score || 0;
+      const badge = document.getElementById("insp_badge");
+      badge.textContent = score >= 70 ? "High Gap" : (score >= 45 ? "Moderate" : "Low Gap");
+      badge.className = "pill-tag " + (score >= 70 ? "tag-high" : (score >= 45 ? "tag-med" : "tag-low"));
+
+      document.getElementById("insp_score").textContent = `${score.toFixed(1)} / 100 (#${p.live_rank})`;
+      document.getElementById("insp_evs").textContent = (+p.total_ev || 0).toLocaleString();
+      document.getElementById("insp_stns").textContent = `${p.open_stations} (${p.open_chargers} chg)`;
+      document.getElementById("insp_comp").textContent = `${p.active_compliance_pct}%`;
+      document.getElementById("insp_fy30").textContent = (+p.fy2030_additional_chargers || 0).toLocaleString();
+
+      const e2wPct = p.total_ev ? Math.round((+p.e2w || 0) / +p.total_ev * 100) : 62;
+      const e4wPct = p.total_ev ? Math.round(((+p.e4w_personal || 0) + (+p.e4w_fleet || 0)) / +p.total_ev * 100) : 22;
+      const distSites = (cachedSites?.features || []).filter((s) => s.properties.district === p.district).slice(0, 2);
+      const classLine = `<div style="margin-bottom:5px;">Mix <span class="prov-badge prov-mod">Modelled</span>: <b>${e2wPct}%</b> 2W · <b>${e4wPct}%</b> 4W</div>`;
+      document.getElementById("insp_recs").innerHTML = classLine + (distSites.length
+        ? `<b>Top MCLP Sites:</b><br/>` + distSites.map((s) => `📍 #${s.properties.rank} ${formatSiteName(s.properties.site_name)}`).join("<br/>")
+        : `<b>PCDE Load:</b> ${Math.round(+p.pcde_total || 0).toLocaleString()} (4W-equiv)`);
+    }
+
+    function drawBottomCharts(feats, sorted) {
+      const top5 = sorted.slice(0, 5);
+      document.getElementById("top5_bars").innerHTML = top5.map((f, i) => {
+        const p = f.properties;
+        const col = lerpColor(p.live_ahp_score);
+        return `<div class="bar-item" data-fid="${f.id}">
+          <span class="bar-lbl">${i + 1}. ${p.district}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(8, p.live_ahp_score)}%;background:linear-gradient(90deg,#14b8a6,${col});"></div></div>
+          <strong style="color:${col};width:36px;text-align:right;">${p.live_ahp_score}</strong>
+        </div>`;
+      }).join("");
+
+      document.querySelectorAll("#top5_bars .bar-item").forEach((row) => {
+        row.addEventListener("mouseenter", () => {
+          const fid = +row.dataset.fid;
+          const feat = cachedDistricts.features.find((f) => f.id === fid);
+          if (feat) setHoverHighlight(fid, feat.properties);
+        });
+        row.addEventListener("mouseleave", () => setHoverHighlight(null, null));
+      });
+
+      const base26 = feats.reduce((s, f) => s + (+f.properties.total_ev || 0), 0) / 1e6;
+      const cons30 = feats.reduce((s, f) => s + (+f.properties.ev_fy30_conservative || 0), 0) / 1e6;
+      const base30 = feats.reduce((s, f) => s + (+f.properties.ev_fy30_baseline || 0), 0) / 1e6;
+      const acc30 = feats.reduce((s, f) => s + (+f.properties.ev_fy30_accelerated || 0), 0) / 1e6;
+      const maxY = Math.max(acc30, 2.5);
+      const py = (val) => (96 - (val / maxY) * 80).toFixed(1);
+      document.getElementById("trend_svg_wrap").innerHTML = `
+        <svg width="100%" height="118" viewBox="0 0 260 118">
+          <line x1="28" y1="96" x2="248" y2="96" stroke="var(--border)" />
+          <path d="M30,${py(base26*0.42)} Q110,${py(base26)} 240,${py(acc30)}" fill="none" stroke="#8b5cf6" stroke-width="2.4" />
+          <path d="M30,${py(base26*0.42)} Q110,${py(base26)} 240,${py(base30)}" fill="none" stroke="#2563eb" stroke-width="2.4" />
+          <path d="M30,${py(base26*0.42)} Q110,${py(base26)} 240,${py(cons30)}" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="4 2" />
+          <circle cx="240" cy="${py(acc30)}" r="3.5" fill="#8b5cf6"/><text x="196" y="${Math.max(12, +py(acc30)-4)}" font-size="9" fill="#8b5cf6" font-weight="700">${acc30.toFixed(2)}M</text>
+          <circle cx="240" cy="${py(base30)}" r="3.5" fill="#2563eb"/><text x="196" y="${+py(base30)+11}" font-size="9" fill="#2563eb" font-weight="700">${base30.toFixed(2)}M</text>
+          <text x="26" y="111" font-size="9" fill="var(--text-secondary)">FY24</text>
+          <text x="115" y="111" font-size="9" fill="var(--text-secondary)">FY26 (${base26.toFixed(2)}M)</text>
+          <text x="220" y="111" font-size="9" fill="var(--text-secondary)">FY30</text>
+        </svg>`;
+
+      const regions = activeState === "karnataka"
+        ? { "Bengaluru & South": 0, "Coastal": 0, "Central": 0, "North KA": 0 }
+        : { "West": 0, "North": 0, "East": 0, "Central": 0 };
+      const westSet = new Set(["Pune", "Mumbai (City & Suburban)", "Thane", "Palghar", "Raigad", "Ratnagiri", "Sindhudurg", "Satara", "Sangli", "Kolhapur"]);
+      const eastSet = new Set(["Nagpur", "Amravati", "Akola", "Buldhana", "Washim", "Yavatmal", "Wardha", "Bhandara", "Gondia", "Chandrapur", "Gadchiroli"]);
+      const centSet = new Set(["Chhatrapati Sambhajinagar", "Jalna", "Beed", "Parbhani", "Hingoli", "Latur", "Dharashiv", "Nanded"]);
+      const kaSouth = new Set(["Bangalore", "Bangalore Rural", "Ramanagara", "Mysore", "Mandya", "Tumkur", "Kolar", "Chikkaballapura", "Hassan", "Kodagu"]);
+      const kaCoast = new Set(["Dakshina Kannada", "Udupi", "Uttara Kannada"]);
+      const kaCent = new Set(["Davanagere", "Shimoga", "Chitradurga", "Chikmagalur", "Haveri", "Bellary"]);
+      feats.forEach((f) => {
+        const d = f.properties.district;
+        const stn = +f.properties.open_stations || 0;
+        if (activeState === "karnataka") {
+          if (kaSouth.has(d)) regions["Bengaluru & South"] += stn;
+          else if (kaCoast.has(d)) regions["Coastal"] += stn;
+          else if (kaCent.has(d)) regions["Central"] += stn;
+          else regions["North KA"] += stn;
+        } else {
+          if (westSet.has(d)) regions["West"] += stn;
+          else if (eastSet.has(d)) regions["East"] += stn;
+          else if (centSet.has(d)) regions["Central"] += stn;
+          else regions["North"] += stn;
+        }
+      });
+      const regColors = ["#2563eb", "#14b8a6", "#f97316", "#8b5cf6"];
+      const regEntries = Object.entries(regions);
+      const totReg = Math.max(regEntries.reduce((s, [, v]) => s + v, 0), 1);
+      let accPct = 0;
+      const gradParts = regEntries.map(([, val], idx) => {
+        const start = accPct;
+        accPct += (val / totReg) * 100;
+        return `${regColors[idx]} ${start.toFixed(1)}% ${accPct.toFixed(1)}%`;
+      }).join(", ");
+
+      document.getElementById("region_donut_wrap").innerHTML = `
+        <div style="width:94px;height:94px;border-radius:50%;background:conic-gradient(${gradParts});display:grid;place-items:center;flex-shrink:0;">
+          <div style="width:60px;height:60px;border-radius:50%;background:var(--bg-surface);display:grid;place-items:center;text-align:center;">
+            <div><strong style="font-size:0.86rem;display:block;">${totReg.toLocaleString()}</strong><small style="font-size:0.58rem;color:var(--text-secondary);">Stations</small></div>
+          </div>
+        </div>
+        <div style="flex:1;font-size:0.73rem;line-height:1.65;">
+          ${regEntries.map(([name, val], idx) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${regColors[idx]};margin-right:6px;"></span>${name}</span>
+              <b>${Math.round(val / totReg * 100)}%</b>
+            </div>`).join("")}
+        </div>`;
+    }
+
+    function syncStateHeader() {
+      const sm = STATE_META[activeState] || STATE_META.maharashtra;
+      document.getElementById("brand_sub").textContent = sm.sub;
+      document.getElementById("kpi_rto_sub").textContent = sm.rtoSub;
+      const evb = document.getElementById("kpi_ev_badge");
+      evb.textContent = sm.evBadge;
+      evb.className = `prov-badge ${sm.evBadgeClass}`;
+      document.getElementById("opt_area").innerHTML = sm.areas.map(([v, lbl]) => `<option value="${v}">${lbl}</option>`).join("");
+    }
+
+    function updateDashboard() {
+      syncStateHeader();
+      if (!cachedDistricts || !cachedDistricts.features.length) return;
+      cachedDistricts.features.forEach((f, idx) => { f.id = idx + 1; });
+      const feats = cachedDistricts.features;
+      const sorted = [...feats].sort((a, b) => (+b.properties.live_ahp_score || 0) - (+a.properties.live_ahp_score || 0));
+      const top = sorted[0].properties;
+      const low = sorted[sorted.length - 1].properties;
+
+      const totalEvs = feats.reduce((s, f) => s + (+f.properties.total_ev || 0), 0);
+      const totalStns = feats.reduce((s, f) => s + (+f.properties.open_stations || 0), 0);
+      const totalChg = feats.reduce((s, f) => s + (+f.properties.open_chargers || 0), 0);
+      const totalFy30Ev = feats.reduce((s, f) => s + (+f.properties.fy2030_projected_evs || 0), 0);
+
+      document.getElementById("kpi_evs").textContent = totalEvs.toLocaleString();
+      document.getElementById("kpi_stations").textContent = totalStns.toLocaleString();
+      document.getElementById("kpi_chargers_sub").textContent = `${totalChg.toLocaleString()} Chargers`;
+      document.getElementById("kpi_fy30_evs").textContent = `${(totalFy30Ev / 1e6).toFixed(2)}M`;
+      document.getElementById("kpi_fy30_lbl").textContent = `FY2030 EVs (${activeScenario})`;
+      document.getElementById("kpi_top_dist").textContent = `${top.district} (${top.live_ahp_score})`;
+      document.getElementById("district_datalist").innerHTML = feats.map((f) => `<option value="${f.properties.district}"></option>`).join("");
+
+      const worstCorr = cachedCorridorSummary[0];
+      document.getElementById("insights_list").innerHTML = `
+        <div class="insight-item">
+          <span style="color:var(--red);font-size:1rem;">▲</span>
+          <div><b>${top.district}</b> leads gap priority (<b>${top.live_ahp_score}</b>) with ${(+top.total_ev).toLocaleString()} EVs.</div>
+        </div>
+        <div class="insight-item">
+          <span style="color:var(--green);font-size:1rem;">✔</span>
+          <div><b>${low.district}</b> is best served (gap <b>${low.live_ahp_score}</b>, ${low.open_stations} stations).</div>
+        </div>
+        <div class="insight-item">
+          <span style="color:var(--purple);font-size:1rem;">📍</span>
+          <div>${worstCorr ? `<b>${worstCorr.corridor_ref}</b> max NH gap is <b>${worstCorr.max_gap_km} km</b>.` : "35 MCLP sites ready."}</div>
+        </div>`;
+
+      // Populate Dedicated Analytics View Tables
+      sortedDistricts = sorted;
+      renderDistrictRankTable();
+
+      const anyModelledCorr = cachedCorridorSummary.some((c) => c.data_origin === "modelled");
+      const corrBadge = document.getElementById("corr_legend_badge");
+      if (corrBadge) {
+        corrBadge.textContent = anyModelledCorr ? "Modelled geometry" : "OSM Observed";
+        corrBadge.className = `prov-badge ${anyModelledCorr ? "prov-mod" : "prov-obs"}`;
+      }
+
+      document.getElementById("analytics_corr_tbody").innerHTML = cachedCorridorSummary.map((c) => {
+        const isObs = c.data_origin === "observed" || String(c.source || "").includes("osm");
+        const srcBadge = isObs
+          ? `<span class="prov-badge prov-obs" title="${c.source || 'osm_overpass'}">OSM Observed</span>`
+          : `<span class="prov-badge prov-mod" title="${c.source || 'morth_nhai_waypoint_fallback'}">Modelled geometry</span>`;
+        return `<tr><td><b>${formatCorridorName(c.corridor_ref)}</b></td><td class="num">${(+c.length_km).toFixed(1)} km</td><td class="num">${c.snapped_open_stations}</td>
+        <td class="num" style="color:${c.max_gap_km > 25 ? 'var(--red)' : 'var(--green)'};font-weight:700;">${(+c.max_gap_km).toFixed(1)} km</td>
+        <td class="num">${c.compliance_2024_pct}%</td><td>${srcBadge}</td></tr>`;
+      }).join("");
+
+      renderSitesTable();
+
+      updateInspector(top);
+      drawBottomCharts(feats, sorted);
+    }
+
+    function renderDistrictRankTable() {
+      const rows = rankLimit === "all" ? sortedDistricts : sortedDistricts.slice(0, Number(rankLimit));
+      document.getElementById("analytics_meta").textContent = `Showing ${rows.length} of ${sortedDistricts.length} · Live AHP`;
+      document.getElementById("analytics_rank_tbody").innerHTML = rows.map((f) => {
+        const p = f.properties;
+        return `<tr class="hoverable" data-dist="${p.district}">
+          <td><b>${p.live_rank}</b></td><td><b>${p.district}</b></td><td class="num">${(+p.total_ev).toLocaleString()}</td>
+          <td class="num">${Math.round(+p.pcde_total || 0).toLocaleString()}</td><td class="num">${p.open_stations}</td>
+          <td class="num">${p.compliance_2022_pct}%</td><td class="num">${p.compliance_2024_pct}%</td>
+          <td class="num"><b style="color:${lerpColor(p.live_ahp_score)}">${p.live_ahp_score}</b></td>
+          <td class="num">${(+p.fy2030_additional_chargers).toLocaleString()}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderSitesTable() {
+      if (!cachedSites || !cachedSites.features) return;
+      document.getElementById("analytics_sites_tbody").innerHTML = cachedSites.features.map((f) => {
+        const p = f.properties;
+        const cleanName = formatSiteName(p.site_name);
+        return `<tr class="hoverable" title="${String(p.site_name || "").replace(/"/g, "&quot;")}">
+          <td><b>${p.rank}</b></td>
+          <td class="site-name-cell">${cleanName}</td>
+          <td><span class="cat-pill">${formatCategoryLabel(p.site_category)}</span></td>
+          <td>${p.district}</td>
+          <td class="num"><b>${Math.round(+p.covered_pcde_demand || 0).toLocaleString()}</b></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function setHoverHighlight(featureId, props) {
+      if (hoveredDistrictId !== null && hoveredDistrictId !== featureId && map && map.getSource("districts")) {
+        map.setFeatureState({ source: "districts", id: hoveredDistrictId }, { hover: false });
+      }
+      hoveredDistrictId = featureId;
+      if (featureId !== null && map && map.getSource("districts")) {
+        map.setFeatureState({ source: "districts", id: featureId }, { hover: true });
+      }
+      if (props) updateInspector(props);
+    }
+
+    function showHoverTip(x, y, html) {
+      const tip = document.getElementById("hover_tip");
+      const wrap = document.querySelector(".map-card").getBoundingClientRect();
+      tip.innerHTML = html;
+      tip.style.display = "block";
+      tip.style.left = `${Math.max(10, Math.min(x + 14, wrap.width - 250))}px`;
+      tip.style.top = `${Math.max(10, Math.min(y + 14, wrap.height - 130))}px`;
+    }
+    function hideHoverTip() { document.getElementById("hover_tip").style.display = "none"; }
+
+    function renderSvgFallbackMap() {
+      if (!cachedDistricts || !cachedDistricts.features.length) return;
+      usingSvgFallback = true;
+      const container = document.getElementById("map");
+      const w = container.clientWidth || 720, h = container.clientHeight || 420;
+      const [minLon, maxLon, minLat, maxLat] = (STATE_META[activeState] || STATE_META.maharashtra).svgBbox;
+      const pad = 18;
+      const scale = Math.min((w - 2 * pad) / (maxLon - minLon), (h - 2 * pad) / (maxLat - minLat));
+      const ox = (w - (maxLon - minLon) * scale) / 2, oy = (h - (maxLat - minLat) * scale) / 2;
+      const proj = ([lon, lat]) => [ox + (lon - minLon) * scale, h - (oy + (lat - minLat) * scale)];
+      const isDark = currentTheme === "dark";
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("width", "100%"); svg.setAttribute("height", "100%"); svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.style.background = isDark ? "#060b18" : "#eef2f6";
+
+      const polyToPath = (coords) => coords.map((ring) =>
+        ring.map((pt, i) => { const [x, y] = proj(pt); return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`; }).join("") + "Z"
+      ).join(" ");
+
+      cachedDistricts.features.forEach((feat) => {
+        const g = feat.geometry;
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute("d", g.type === "Polygon" ? polyToPath(g.coordinates) : g.coordinates.map(polyToPath).join(" "));
+        path.setAttribute("fill", els.choroToggle.checked ? lerpColor(feat.properties.live_ahp_score) : "transparent");
+        path.setAttribute("fill-opacity", "0.86");
+        path.setAttribute("stroke", isDark ? "#cbd5e1" : "#ffffff");
+        path.setAttribute("stroke-width", "1");
+        path.style.cursor = "pointer";
+        path.addEventListener("mousemove", (ev) => {
+          path.setAttribute("stroke-width", "2.5");
+          updateInspector(feat.properties);
+          showHoverTip(ev.offsetX, ev.offsetY, `<div class="tip-title">${feat.properties.district} (#${feat.properties.live_rank})</div><div>AHP Gap Score: <b>${feat.properties.live_ahp_score}</b></div><div>EVs: <b>${(+feat.properties.total_ev).toLocaleString()}</b></div>`);
+        });
+        path.addEventListener("mouseleave", () => { path.setAttribute("stroke-width", "1"); hideHoverTip(); });
+        svg.appendChild(path);
+      });
+
+      if (els.corrToggle.checked && cachedCorridors) {
+        cachedCorridors.features.forEach((f) => {
+          const seg = document.createElementNS(svgNS, "path");
+          seg.setAttribute("d", f.geometry.coordinates.map((pt, i) => { const [x, y] = proj(pt); return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`; }).join(""));
+          seg.setAttribute("fill", "none"); seg.setAttribute("stroke", "#f97316"); seg.setAttribute("stroke-width", "2");
+          svg.appendChild(seg);
+        });
+      }
+      const drawPts = (gj, col, r) => {
+        if (!gj) return;
+        gj.features.forEach((f) => {
+          const [x, y] = proj(f.geometry.coordinates);
+          const c = document.createElementNS(svgNS, "circle");
+          c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); c.setAttribute("r", String(r));
+          c.setAttribute("fill", col); c.setAttribute("stroke", "#ffffff"); c.setAttribute("stroke-width", "1");
+          svg.appendChild(c);
+        });
+      };
+      if (els.chgToggle.checked) drawPts(cachedChargers, "#2563eb", 2.3);
+      if (els.tataToggle.checked) drawPts(cachedTata, "#22c55e", 2.8);
+      if (els.sitesToggle.checked) drawPts(cachedSites, "#8b5cf6", 4.5);
+
+      container.innerHTML = "";
+      container.appendChild(svg);
+    }
+
+    function renderLayers() {
+      if (usingSvgFallback) { renderSvgFallbackMap(); return; }
+      if (!map || !cachedDistricts) return;
+      const isDark = currentTheme === "dark";
+
+      if (!map.getSource("districts")) map.addSource("districts", { type: "geojson", data: cachedDistricts });
+      else map.getSource("districts").setData(cachedDistricts);
+
+      if (!map.getLayer("districts-fill")) {
+        map.addLayer({
+          id: "districts-fill", type: "fill", source: "districts",
+          layout: { visibility: els.choroToggle.checked ? "visible" : "none" },
+          paint: {
+            "fill-color": buildFillExpr(),
+            "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.94, mapMode === "satellite" ? 0.62 : 0.78],
+          },
+        });
+      }
+      if (!map.getLayer("districts-line")) {
+        map.addLayer({
+          id: "districts-line", type: "line", source: "districts",
+          paint: {
+            "line-color": ["case", ["boolean", ["feature-state", "hover"], false], isDark ? "#ffffff" : "#0f172a", isDark ? "rgba(255,255,255,0.45)" : "#ffffff"],
+            "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 3.0, 1.0],
+          },
+        });
+      }
+
+      if (cachedH3) {
+        if (!map.getSource("h3")) map.addSource("h3", { type: "geojson", data: cachedH3 });
+        else map.getSource("h3").setData(cachedH3);
+        if (!map.getLayer("h3-fill")) {
+          map.addLayer({
+            id: "h3-fill", type: "fill", source: "h3",
+            layout: { visibility: els.h3Toggle.checked ? "visible" : "none" },
+            paint: { "fill-color": ["case", ["boolean", ["get", "is_covered"], false], "#22c55e", "#ef4444"], "fill-opacity": 0.45 },
+          });
+        }
+      }
+      if (cachedCorridors) {
+        if (!map.getSource("corridors")) map.addSource("corridors", { type: "geojson", data: cachedCorridors });
+        else map.getSource("corridors").setData(cachedCorridors);
+        if (!map.getLayer("corridors-line")) {
+          map.addLayer({
+            id: "corridors-line", type: "line", source: "corridors",
+            layout: { visibility: els.corrToggle.checked ? "visible" : "none" },
+            paint: { "line-width": 2.4, "line-color": ["match", ["get", "severity"], "critical_gt_25km", "#ef4444", "warning_20_to_25km", "#f97316", "#22c55e"] },
+          });
+        }
+      }
+      if (cachedChargers) {
+        if (!map.getSource("chargers")) map.addSource("chargers", { type: "geojson", data: cachedChargers });
+        else map.getSource("chargers").setData(cachedChargers);
+        if (!map.getLayer("chargers-pts")) {
+          map.addLayer({
+            id: "chargers-pts", type: "circle", source: "chargers",
+            layout: { visibility: els.chgToggle.checked ? "visible" : "none" },
+            paint: { "circle-radius": 3.5, "circle-color": "#2563eb", "circle-stroke-width": 0.9, "circle-stroke-color": "#ffffff" },
+          });
+        }
+      }
+      if (cachedSites) {
+        if (!map.getSource("sites")) map.addSource("sites", { type: "geojson", data: cachedSites });
+        else map.getSource("sites").setData(cachedSites);
+        if (!map.getLayer("sites-pts")) {
+          map.addLayer({
+            id: "sites-pts", type: "circle", source: "sites",
+            layout: { visibility: els.sitesToggle.checked ? "visible" : "none" },
+            paint: { "circle-radius": 5.8, "circle-color": "#8b5cf6", "circle-stroke-width": 1.8, "circle-stroke-color": "#ffffff" },
+          });
+        }
+      }
+      if (cachedTata) {
+        if (!map.getSource("tata")) map.addSource("tata", { type: "geojson", data: cachedTata });
+        else map.getSource("tata").setData(cachedTata);
+        if (!map.getLayer("tata-pts")) {
+          map.addLayer({
+            id: "tata-pts", type: "circle", source: "tata",
+            layout: { visibility: els.tataToggle.checked ? "visible" : "none" },
+            paint: { "circle-radius": 4.0, "circle-color": "#22c55e", "circle-stroke-width": 1.2, "circle-stroke-color": "#ffffff" },
+          });
+        }
+      }
+    }
+
+    function wireMapEvents() {
+      const showDistrictTip = (e) => {
+        if (!e.features || !e.features.length) return;
+        map.getCanvas().style.cursor = "pointer";
+        const f = e.features[0];
+        const p = f.properties;
+        setHoverHighlight(f.id, p);
+        showHoverTip(e.point.x, e.point.y, `
+          <div class="tip-title">${p.district} · #${p.live_rank}</div>
+          <div>AHP Gap Score: <b>${p.live_ahp_score}</b> / 100</div>
+          <div>Total EVs: <b>${(+p.total_ev).toLocaleString()}</b> · Stns: <b>${p.open_stations}</b></div>
+          <div>FY30 Need: <b>${(+p.fy2030_additional_chargers).toLocaleString()}</b> chargers</div>`);
+      };
+      map.on("mousemove", "districts-fill", showDistrictTip);
+      map.on("click", "districts-fill", showDistrictTip);
+      map.on("mouseleave", "districts-fill", () => { map.getCanvas().style.cursor = ""; setHoverHighlight(null, null); hideHoverTip(); });
+
+      const showSiteTip = (e) => {
+        if (!e.features || !e.features.length) return;
+        const p = e.features[0].properties;
+        showHoverTip(e.point.x, e.point.y, `<div class="tip-title">MCLP #${p.rank}: ${formatSiteName(p.site_name)}</div><div>${formatCategoryLabel(p.site_category)} · ${p.district}</div><div>PCDE Covered: <b>${Math.round(+p.covered_pcde_demand || 0).toLocaleString()}</b></div>`);
+      };
+      map.on("mousemove", "sites-pts", showSiteTip);
+      map.on("click", "sites-pts", showSiteTip);
+      map.on("mouseleave", "sites-pts", hideHoverTip);
+
+      const showCorrTip = (e) => {
+        if (!e.features || !e.features.length) return;
+        const p = e.features[0].properties;
+        showHoverTip(e.point.x, e.point.y, `<div class="tip-title">${p.corridor_ref}</div><div>Inter-Charger Gap: <b>${p.gap_km} km</b></div>`);
+      };
+      map.on("mousemove", "corridors-line", showCorrTip);
+      map.on("click", "corridors-line", showCorrTip);
+      map.on("mouseleave", "corridors-line", hideHoverTip);
+    }
+
+    async function loadMapLibre() {
+      for (const src of [
+        "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js",
+        "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js",
+      ]) {
+        try {
+          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+          if (window.maplibregl) return window.maplibregl;
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function applyMapStyle() {
+      if (usingSvgFallback) { renderSvgFallbackMap(); return; }
+      if (!map) return;
+      let restored = false;
+      const restore = () => { if (!restored) { restored = true; renderLayers(); } };
+      map.once("style.load", restore);
+      map.setStyle(makeMapStyle(currentTheme, mapMode), { diff: false });
+      setTimeout(restore, 350);
+    }
+
+    async function boot() {
+      updateWeightReadouts();
+      const [_, lib] = await Promise.all([loadInitialData(), loadMapLibre()]);
+      updateDashboard();
+      maplibregl = lib;
+      if (!maplibregl) { renderSvgFallbackMap(); return; }
+
+      const sm = STATE_META[activeState] || STATE_META.maharashtra;
+      map = new maplibregl.Map({
+        container: "map",
+        style: makeMapStyle(currentTheme, mapMode),
+        center: sm.center,
+        zoom: sm.zoom,
+      });
+      map.addControl(new maplibregl.NavigationControl(), "top-right");
+      map.on("load", () => { renderLayers(); wireMapEvents(); });
+    }
+
+    async function refreshDistricts() {
+      syncShareUrl();
+      updateWeightReadouts();
+      if (isOfflineMode && offlineBundle) cachedDistricts = scoreDistrictsClientSide(getOfflineStateSlice().districts);
+      else cachedDistricts = await (await fetch(`/api/districts?${getWeightQuery()}`)).json();
+      updateDashboard();
+      if (usingSvgFallback) renderSvgFallbackMap();
+      else if (map && map.getSource("districts")) map.getSource("districts").setData(cachedDistricts);
+    }
+
+    async function switchState(nextState) {
+      if (!STATE_META[nextState] || nextState === activeState) return;
+      activeState = nextState;
+      syncShareUrl();
+      cachedH3 = null;
+      hoveredDistrictId = null;
+      document.querySelectorAll("#state_pills .limit-pill").forEach((b) => {
+        b.classList.toggle("active", b.dataset.state === activeState);
+      });
+      await loadInitialData();
+      updateDashboard();
+      renderLayers();
+      if (map) {
+        const sm = STATE_META[activeState];
+        map.flyTo({ center: sm.center, zoom: sm.zoom });
+      }
+    }
+
+    document.querySelectorAll("#state_pills .limit-pill").forEach((b) => {
+      b.addEventListener("click", () => switchState(b.dataset.state));
+    });
+
+    document.getElementById("toggle_sidebar_btn").addEventListener("click", () => {
+      const ws = document.getElementById("explore_workspace");
+      const lp = document.getElementById("left_panel");
+      const btn = document.getElementById("toggle_sidebar_btn");
+      const collapsed = lp.classList.toggle("collapsed");
+      ws.classList.toggle("sidebar-collapsed", collapsed);
+      btn.textContent = collapsed ? "▶" : "◀ Hide";
+      if (map) setTimeout(() => map.resize(), 120);
+    });
+
+    // Top-level view navigation (Explore <-> Dedicated Analytics)
+    function switchTopView(view) {
+      document.getElementById("nav_explore").classList.toggle("active", view === "explore");
+      document.getElementById("nav_analytics").classList.toggle("active", view === "analytics");
+      document.getElementById("view-explore").classList.toggle("active", view === "explore");
+      document.getElementById("view-analytics").classList.toggle("active", view === "analytics");
+      if (view === "explore" && map) setTimeout(() => map.resize(), 80);
+    }
+    document.getElementById("nav_explore").addEventListener("click", () => switchTopView("explore"));
+    document.getElementById("nav_analytics").addEventListener("click", () => switchTopView("analytics"));
+
+    document.getElementById("share_link_btn").addEventListener("click", async () => {
+      const status = document.getElementById("share_status");
+      try {
+        await navigator.clipboard.writeText(getShareUrl().href);
+        status.textContent = "Scenario link copied";
+      } catch (error) {
+        console.error("Could not copy scenario link", error);
+        status.textContent = "Copy unavailable. Copy the URL from the address bar.";
+      }
+    });
+
+    document.querySelectorAll(".seg-pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".seg-pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        activeScenario = b.dataset.scen;
+        refreshDistricts();
+      });
+    });
+
+    els.themeBtn.addEventListener("click", () => {
+      currentTheme = currentTheme === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      els.themeBtn.textContent = currentTheme === "light" ? "☀️" : "🌙";
+      applyMapStyle();
+    });
+
+    document.getElementById("btn_basemap").addEventListener("click", () => {
+      mapMode = "basemap";
+      document.getElementById("btn_basemap").classList.add("active");
+      document.getElementById("btn_satellite").classList.remove("active");
+      applyMapStyle();
+    });
+    document.getElementById("btn_satellite").addEventListener("click", () => {
+      mapMode = "satellite";
+      document.getElementById("btn_satellite").classList.add("active");
+      document.getElementById("btn_basemap").classList.remove("active");
+      applyMapStyle();
+    });
+
+    const toggleLayer = (el, id) => el.addEventListener("change", () => {
+      if (usingSvgFallback) renderSvgFallbackMap();
+      else if (map && map.getLayer(id)) map.setLayoutProperty(id, "visibility", el.checked ? "visible" : "none");
+    });
+    toggleLayer(els.choroToggle, "districts-fill");
+    toggleLayer(els.corrToggle, "corridors-line");
+    toggleLayer(els.sitesToggle, "sites-pts");
+    toggleLayer(els.chgToggle, "chargers-pts");
+    toggleLayer(els.tataToggle, "tata-pts");
+
+    els.h3Toggle.addEventListener("change", async () => {
+      if (els.h3Toggle.checked && !cachedH3 && !isOfflineMode) {
+        cachedH3 = await (await fetch(`/api/h3?state=${activeState}&norm=${els.norm.value}`)).json();
+        renderLayers();
+      }
+      if (map && map.getLayer("h3-fill")) map.setLayoutProperty("h3-fill", "visibility", els.h3Toggle.checked ? "visible" : "none");
+    });
+
+    ["wa", "wb", "wc", "we", "wp", "wg", "norm"].forEach((k) => els[k].addEventListener("input", refreshDistricts));
+    document.getElementById("reset_ahp_btn").addEventListener("click", () => {
+      Object.entries(AHP_DEFAULTS).forEach(([k, val]) => { weightInputs[k].value = String(val); });
+      refreshDistricts();
+    });
+    document.getElementById("reset_layers_btn").addEventListener("click", () => {
+      els.choroToggle.checked = true; els.corrToggle.checked = true; els.sitesToggle.checked = true;
+      els.chgToggle.checked = false; els.h3Toggle.checked = false; els.tataToggle.checked = false;
+      applyMapStyle();
+    });
+
+    document.getElementById("district_search").addEventListener("change", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      const feat = (cachedDistricts?.features || []).find((f) => f.properties.district.toLowerCase() === q);
+      if (feat) {
+        switchTopView("explore");
+        setHoverHighlight(feat.id, feat.properties);
+        const coords = feat.geometry.type === "Polygon" ? feat.geometry.coordinates[0] : feat.geometry.coordinates[0][0];
+        const cx = coords.reduce((s, p) => s + p[0], 0) / coords.length;
+        const cy = coords.reduce((s, p) => s + p[1], 0) / coords.length;
+        if (map) map.flyTo({ center: [cx, cy], zoom: 8.1 });
+      }
+    });
+
+    document.querySelectorAll("#rank_limit_pills .limit-pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#rank_limit_pills .limit-pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        rankLimit = b.dataset.limit;
+        renderDistrictRankTable();
+      });
+    });
+
+    async function runSiteOptimiser() {
+      const btn = document.getElementById("run_opt_btn");
+      const [level, areaId] = document.getElementById("opt_area").value.split("|");
+      const budgetVal = optBudget;
+
+      btn.disabled = true;
+      btn.textContent = "Optimising...";
+      try {
+        if (isOfflineMode && offlineBundle) {
+          const slice = getOfflineStateSlice();
+          let feats = (slice && slice.sites && slice.sites.features) ? slice.sites.features : [];
+          if (level === "city" && areaId) feats = feats.filter((f) => String(f.properties.district).toLowerCase().includes(areaId.toLowerCase()));
+          else if (level === "corridor") feats = feats.filter((f) => ["highway_wayside_amenity", "toll_plaza", "public_fuel_outlet"].includes(f.properties.site_category));
+          cachedSites = { type: "FeatureCollection", features: feats.slice(0, budgetVal) };
+        } else {
+          const q = new URLSearchParams({
+            state: activeState,
+            level,
+            budget: String(budgetVal),
+            radius: level === "corridor" ? "12.5" : "2.5",
+            ...(areaId ? { id: areaId } : {}),
+          });
+          const res = await fetch(`/api/sites?${q}`);
+          if (res.ok) cachedSites = (await res.json()).geojson;
+        }
+        renderSitesTable();
+        if (sortedDistricts.length) updateInspector(sortedDistricts[0].properties);
+        if (usingSvgFallback) renderSvgFallbackMap();
+        else if (map && map.getSource("sites")) map.getSource("sites").setData(cachedSites);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Optimise";
+      }
+    }
+
+    document.querySelectorAll("#opt_limit_pills .limit-pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#opt_limit_pills .limit-pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        optBudget = Number(b.dataset.budget) || 35;
+        runSiteOptimiser();
+      });
+    });
+
+    document.getElementById("run_opt_btn").addEventListener("click", runSiteOptimiser);
+
+    document.getElementById("export_csv_btn").addEventListener("click", () => {
+      if (!isOfflineMode) { window.location.href = `/api/export/csv?${getWeightQuery()}`; return; }
+      const rows = cachedDistricts.features.map((f) => f.properties);
+      const keys = Object.keys(rows[0] || {});
+      const csv = [keys.join(","), ...rows.map((r) => keys.map((k) => JSON.stringify(r[k] ?? "")).join(","))].join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "mh_ev_infra_offline.csv"; a.click();
+    });
+    document.getElementById("export_xlsx_btn").addEventListener("click", () => { if (!isOfflineMode) window.location.href = `/api/export/xlsx?${getWeightQuery()}`; });
+    document.getElementById("export_gj_btn").addEventListener("click", () => { if (!isOfflineMode) window.location.href = `/api/export/geojson?${getWeightQuery()}`; });
+    document.getElementById("export_pdf_btn").addEventListener("click", () => { if (!isOfflineMode) window.location.href = `/api/export/report.pdf?state=${activeState}&norm=${els.norm.value}&scenario=${activeScenario}`; else window.print(); });
+
+    syncShareUrl();
+    boot();
+  </script>
+</body>
+</html>

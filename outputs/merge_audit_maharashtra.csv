@@ -1,0 +1,235 @@
+cluster_id,cluster_size,mixed_operators_flag,gt_4_members_flag,distinct_ops,source,source_record_id,name,operator,norm_operator,latitude,longitude,charger_count
+ma_0010,2,False,False,ather,openstreetmap,osm_node_10097460085,Ather Energy,Ather Energy,ather,18.51898,73.83046,1
+ma_0010,2,False,False,ather,mhi_official_pdf,mhi_ma_00099,"805, Bhandarkar Rd, Below Kung Apartments, Deccan Gymkhana, Pune, Maharashtra",Ather,ather,18.51867,73.8303,2
+ma_0013,2,False,False,reliance bp,openstreetmap,osm_node_10285406628,Jio-BP,Jio-BP,reliance bp,19.08749,73.07963,2
+ma_0013,2,False,False,reliance bp,mhi_official_pdf,mhi_ma_01842,"Reliance Petrol Pump, Rohinjan Village, National Highway 4, Taloja,",Reliance BP,reliance bp,19.08713,73.07967,4
+ma_0015,2,False,False,msedcl,openstreetmap,osm_node_10827297703,Delta,Mahavitaran,msedcl,19.06715,73.00753,1
+ma_0015,2,False,False,msedcl,mhi_official_pdf,mhi_ma_01720,"Plot No33A, Near Pudhari Press, Sector 30 Sanapada, 400705.",MSEDCL,msedcl,19.06697,73.00743,3
+ma_0017,4,True,False,chargezone|chargezone (india)|tata power,openstreetmap,osm_node_11849592981,,ChargeZone,chargezone,17.6377,74.01238,1
+ma_0017,4,True,False,chargezone|chargezone (india)|tata power,open_charge_map,ocm_484938,Amrai Resort,Chargezone (India),chargezone (india),17.63772,74.01241,3
+ma_0017,4,True,False,chargezone|chargezone (india)|tata power,open_charge_map,ocm_475680,Amrai Resort,Chargezone (India),chargezone (india),17.63736,74.01218,1
+ma_0017,4,True,False,chargezone|chargezone (india)|tata power,mhi_official_pdf,mhi_ma_02261,"Amrai Hotel & Resort , Nh 4 Shendre, Kg.No 207/B, Plot No-1&2, Near National Highway No-4, Shendre, Satara, Maharashtra 415002",Tata Power,tata power,17.63821,74.01209,3
+ma_0018,2,False,False,tata power,openstreetmap,osm_node_11854233582,Gogate Plaza,Tata Power,tata power,15.92872,74.52914,3
+ma_0018,2,False,False,tata power,open_charge_map,ocm_308992,Gogte Plaza,Tata Power,tata power,15.92845,74.52904,1
+ma_0024,2,False,False,tata power,open_charge_map,ocm_485111,Datsons Electronics Pvt. Ltd,Tata Power,tata power,18.42335,73.75487,1
+ma_0024,2,False,False,tata power,mhi_official_pdf,mhi_ma_02211,"Datson Electronics, Gorhe, M/S. Datson Electronics Pvt Ltd Gat.No.30. Sinhagad Road , Gorhe Budruk .Tal- Haveli Next To Savali Resort , Off Sinhagad Road . Village Gorhe . Pune - 411025",Tata Power,tata power,18.42334,73.75487,3
+ma_0025,2,True,False,jio bp pulse (india)|reliance bp,open_charge_map,ocm_485109,Jio-BP Mobility,JIO BP Pulse (India),jio bp pulse (india),18.28558,73.87505,1
+ma_0025,2,True,False,jio bp pulse (india)|reliance bp,mhi_official_pdf,mhi_ma_01838,"Jio-Bp Mobility Station, Nh-4,",Reliance BP,reliance bp,18.2857,73.8752,2
+ma_0031,2,True,False,(unknown operator)|reliance bp,open_charge_map,ocm_307102,Andheri West,(Unknown Operator),(unknown operator),19.1166,72.82927,1
+ma_0031,2,True,False,(unknown operator)|reliance bp,mhi_official_pdf,mhi_ma_01794,"Kapaswadi, Andheri West, Mumbai, Maharashtra 400058",Reliance BP,reliance bp,19.11648,72.82929,4
+ma_0034,2,False,False,bpcl,mhi_official_pdf,mhi_ma_00283,"AJANG, DHULE, , City=AJANG, District=DHULE, State=Maharashtra",BPCL,bpcl,20.88547,74.87285,1
+ma_0034,2,False,False,bpcl,mhi_official_pdf,mhi_ma_00284,"AT POST AJANG DHULE, DISTRICT DHULE, , City=AJANG, District=DHULE, State=Maharashtra",BPCL,bpcl,20.88547,74.87285,2
+ma_0035,2,False,False,bpcl,mhi_official_pdf,mhi_ma_00717,"KUDAL , TAL. KUDAL, KUDAL, , City=KUDAL, District=SINDHUDURG, State=Maharashtra",BPCL,bpcl,16.00342,73.68897,2
+ma_0035,2,False,False,bpcl,mhi_official_pdf,mhi_ma_00719,"SR. NO. 24A, NEAR POLICE STATION, , City=SAWANTWADI, District=SINDHUDURG, State=Maharashtra",BPCL,bpcl,16.00342,73.68897,2
+ma_0037,3,False,False,kazam,mhi_official_pdf,mhi_ma_01541,"Shahaji Raje Marg,Vile Parle,Mumbai,Maharashtra,400057",KAZAM,kazam,19.10987,72.85022,2
+ma_0037,3,False,False,kazam,mhi_official_pdf,mhi_ma_01542,"Society,Shahaji Raje Marg,Vile Parle,Mumbai,Maharashtra,400057",KAZAM,kazam,19.10974,72.84964,2
+ma_0037,3,False,False,kazam,mhi_official_pdf,mhi_ma_01543,"Vile Parle,Mumbai,Maharashtra,400057",KAZAM,kazam,19.10964,72.84986,2
+ma_0040,2,False,False,kazam,mhi_official_pdf,mhi_ma_01565,"Energy House, D-Ii Block, Midc Area, Chinchwad, Pune, Maharashtra 411019",KAZAM,kazam,18.65227,73.79435,1
+ma_0040,2,False,False,kazam,mhi_official_pdf,mhi_ma_01569,"Kalbhor Nagar, Parshuram Nagar, Chinchwad, Pune, Maharashtra 411019",KAZAM,kazam,18.65215,73.7945,1
+ma_0042,2,False,False,kazam,mhi_official_pdf,mhi_ma_01583,"Aranyeshwar Padmavati Road,Parvati Paytha,Pune,Maharashtra,411009",KAZAM,kazam,18.4859,73.85569,1
+ma_0042,2,False,False,kazam,mhi_official_pdf,mhi_ma_01611,"Parvati Paytha,Pune,Maharashtra,411009",KAZAM,kazam,18.48556,73.85592,1
+ma_0045,2,False,False,kazam,mhi_official_pdf,mhi_ma_01603,"Magarpatta, Mundhwa, Pune, Maharashtra 411036",KAZAM,kazam,18.5315,73.9286,2
+ma_0045,2,False,False,kazam,mhi_official_pdf,mhi_ma_01604,"Magarpatta, Mundhwa, Pune, Maharashtra 411036 - Charger-1",KAZAM,kazam,18.53147,73.92859,1
+ma_0055,2,False,False,tata power,mhi_official_pdf,mhi_ma_02041,"Mineral Engineer Chs, Kandivali East B Wing, Ism House Plot 818/A, Thakur Village, Kandivali East, Mumbai 400101",Tata Power,tata power,19.20761,72.87334,1
+ma_0055,2,False,False,tata power,mhi_official_pdf,mhi_ma_02042,"Mineral Engineer Chs, Kandivali East C Wing, Ism House Plot 818/A, Thakur Village, Kandivali East, Mumbai 400101",Tata Power,tata power,19.20761,72.87334,1
+ma_0056,2,False,False,tata power,mhi_official_pdf,mhi_ma_02059,"Omkar 1973 Tower A Chs, Worli, Omkar 1973 Tower A Chs Ltd, Off, Dr Annie Besant Rd, Next To Neelam Center, Hanuman Nagar, Worli, Mumbai, Maharashtra 400030",Tata Power,tata power,19.01018,72.82432,4
+ma_0056,2,False,False,tata power,mhi_official_pdf,mhi_ma_02060,"Omkar 1973, Worli, Off, Dr Annie Besant Rd, Next To Neelam Center, Hanuman Nagar, Worli, Mumbai, Maharashtra 400030",Tata Power,tata power,19.01018,72.82432,4
+ma_0063,3,False,False,tata power,mhi_official_pdf,mhi_ma_02148,"The Taj Mahal Palace, Colaba, Entrance Gate, Apollo Bandar, Colaba, Mumbai, Maharashtra 400001",Tata Power,tata power,18.9228,72.83352,1
+ma_0063,3,False,False,tata power,mhi_official_pdf,mhi_ma_02149,"The Taj Mahal Palace, Colaba, Exit Gate, Apollo Bandar, Colaba, Mumbai, Maharashtra 400001",Tata Power,tata power,18.92278,72.83352,1
+ma_0063,3,False,False,tata power,mhi_official_pdf,mhi_ma_02150,"The Taj Mahal Palace, Colaba, In Front Of Times Building , Apollo Bandar, Colaba, Mumbai, Maharashtra 400001",Tata Power,tata power,18.9228,72.83352,2
+ma_0069,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02348,"Near Tata Motors Showroom Kashmiri, Mira Road",UJOY,ujoy,19.27728,72.88114,1
+ma_0069,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02349,"Near Tata Motors Showroom, Kashmiri, Mira Road",UJOY,ujoy,19.27779,72.88121,1
+ma_0073,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02370,"Shop No. 10, Om Shiv Darshan C.H.S. Ltd., Datar Colony, Bhandup (East), Mumbai- 400042",UJOY,ujoy,19.13807,72.93536,1
+ma_0073,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02376,"Urjasva Energy, Shop No. 10, Om Shiv Darshan C.H.S. Ltd., Datar Colony, Bhandup East",UJOY,ujoy,19.13826,72.93541,1
+ma_0074,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02371,"Shop No. 5, Suraj Plaza, Chandulal Park, Near Sadanand Hotel, Bhayander West",UJOY,ujoy,19.30223,72.8487,1
+ma_0074,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03758,Shop No 5 Suraj Plaza Chandulal Park Near Sadanand,UJOY,ujoy,19.30231,72.84879,1
+ma_0075,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02373,Shop No14 New Raj Mahal Shopping Centre Andheri East Teli Gali,UJOY,ujoy,19.11931,72.85113,1
+ma_0075,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03697,Shop No 14 New Raj Mahal Shopping Centre Andheri East Teli Gali,UJOY,ujoy,19.11902,72.85121,1
+ma_0077,8,False,True,ujoy,mhi_official_pdf,mhi_ma_02381,"33H6+Wff, Sonegaon, Nagpur, Maharashtra 440005",UJOY,ujoy,21.07978,79.06098,1
+ma_0077,8,False,True,ujoy,mhi_official_pdf,mhi_ma_02400,"Somalwada, Nagpur, Maharashtra 440005 - Charger-1",UJOY,ujoy,21.07974,79.06096,1
+ma_0077,8,False,True,ujoy,mhi_official_pdf,mhi_ma_02401,"Somalwada, Nagpur, Maharashtra 440005 - Charger-2",UJOY,ujoy,21.07972,79.06095,1
+ma_0077,8,False,True,ujoy,mhi_official_pdf,mhi_ma_02402,"Somalwada, Nagpur, Maharashtra 440005 - Charger-3",UJOY,ujoy,21.07974,79.06096,1
+ma_0077,8,False,True,ujoy,mhi_official_pdf,mhi_ma_02403,"Somalwada, Nagpur, Maharashtra 440005 - Charger-4",UJOY,ujoy,21.07975,79.06096,1
+ma_0077,8,False,True,ujoy,mhi_official_pdf,mhi_ma_02404,"Somalwada, Nagpur, Maharashtra 440005 - Charger-5",UJOY,ujoy,21.07974,79.06096,1
+ma_0077,8,False,True,ujoy,mhi_official_pdf,mhi_ma_02405,"Somalwada, Nagpur, Maharashtra 440005 - Charger-6",UJOY,ujoy,21.07974,79.06096,1
+ma_0077,8,False,True,ujoy,mhi_official_pdf,mhi_ma_02406,"Somalwada, Nagpur, Maharashtra 440005 - Charger-7",UJOY,ujoy,21.07979,79.06095,1
+ma_0079,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02387,Lake Villa Bungalow Siddhetek Soc,UJOY,ujoy,18.53696,73.78286,1
+ma_0079,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03110,Lake Villa Bungalow Plot No 15 Siddhetek Hsg Soc Sutarwadi Pashan,UJOY,ujoy,18.53678,73.78298,1
+ma_0082,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02393,New Sai Auto Garage Near Nayara Petrol Pump,UJOY,ujoy,18.60653,73.79131,1
+ma_0082,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03297,New Sai Auto Near Nayara Petrol Pump,UJOY,ujoy,18.60673,73.79121,1
+ma_0083,3,False,False,ujoy,mhi_official_pdf,mhi_ma_02398,Shop No 1Gayatri Heights Next To Akshay Nagar Phase 2 Dp Road Vishal Nagar,UJOY,ujoy,18.58493,73.7821,1
+ma_0083,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03797,Shop No1 Gayatri Heights Next To Akahay Nagar Phase 2 Dp Road Vishal Nagar,UJOY,ujoy,18.58495,73.7821,2
+ma_0083,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03798,Shop No1 Gayatri Heights Next To Akahay Nagar Phase 2 Dp Road Vishal Nagar,UJOY,ujoy,18.58495,73.78209,1
+ma_0086,4,False,False,ujoy,mhi_official_pdf,mhi_ma_02433,Shivraj Nagar,UJOY,ujoy,18.5988,73.7833,1
+ma_0086,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03075,Kokne Chowk Shivraj Nagar 4,UJOY,ujoy,18.59878,73.78361,2
+ma_0086,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03645,Shivraj Nagar 3,UJOY,ujoy,18.59887,73.78247,1
+ma_0086,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03646,"Shivraj Nagar 3, Rahatani",UJOY,ujoy,18.59885,73.78246,1
+ma_0087,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02443,"123/1, Santosh Nagar, Lane No 3, Katraj",UJOY,ujoy,18.44697,73.85632,1
+ma_0087,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03593,Santosh Nagar Lane No 2Near Mk Bakery Katraj,UJOY,ujoy,18.44719,73.85672,1
+ma_0092,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02487,4Saikunj Apartment Lane 7 Dahanukar Colony Kothrud Pune,UJOY,ujoy,18.49514,73.81105,1
+ma_0092,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02800,Deepashri Apt Lane No 5 Behind Sagar Sweet Dahanukar Colony Kothrud Pune,UJOY,ujoy,18.49505,73.8118,1
+ma_0094,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02501,8 Mula Road Khadki Pune,UJOY,ujoy,18.55063,73.85556,1
+ma_0094,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02783,Dass Automobiles 7 Mula Road Khadki,UJOY,ujoy,18.55076,73.85574,1
+ma_0100,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02543,Akurdi,UJOY,ujoy,18.6495,73.77827,2
+ma_0100,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03142,Main Road Akurdi Near Bhalrao Hospital Datir Patil Estate,UJOY,ujoy,18.64985,73.77744,1
+ma_0101,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02545,Akurdi Road Chikhali,UJOY,ujoy,18.67608,73.80526,1
+ma_0101,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02734,Chikhali Akurdi Road Chikhali,UJOY,ujoy,18.67609,73.80517,1
+ma_0105,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02565,Ambegaon Bk,UJOY,ujoy,18.44982,73.84686,1
+ma_0105,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02566,Ambegaon Bk,UJOY,ujoy,18.44993,73.84681,1
+ma_0107,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02585,"Anvi Enterprises, Beside State Bank Of India",UJOY,ujoy,20.58145,79.68529,1
+ma_0107,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02653,Beside State Bank Of India Th Nagbhid,UJOY,ujoy,20.58147,79.68525,1
+ma_0109,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02589,Ap Yedgaon Jambutphata,UJOY,ujoy,19.13896,74.01674,1
+ma_0109,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02590,Ap Yedgaon Jambutphata Tal Junnar Dist Pune,UJOY,ujoy,19.13896,74.01652,1
+ma_0111,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02594,Ashish Garden Dp Road Shamrao Vitthal Bank Kothrud Pune,UJOY,ujoy,18.50222,73.80226,1
+ma_0111,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03291,New Dp Road Ashish Garden Kothrud,UJOY,ujoy,18.50207,73.80283,1
+ma_0114,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02621,"B/402 Rameshwar Tower, Shimpoli Road",UJOY,ujoy,19.22299,72.85075,1
+ma_0114,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02622,"B/402 Rameshwar Tower, Shimpoli Road, Borivali (West)",UJOY,ujoy,19.22327,72.85065,1
+ma_0119,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02644,Behind Eon It Park Opposite Gera Park Kharadi,UJOY,ujoy,18.55423,73.95407,1
+ma_0119,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02645,Behind Eon It Park Opposite Gera Park Kharadi Pune 411014,UJOY,ujoy,18.55436,73.95406,1
+ma_0120,4,False,False,ujoy,mhi_official_pdf,mhi_ma_02648,"Behind Riddhi Siddhi Society, Maratha Mandir Lane, Next To Little Millenium School,",UJOY,ujoy,18.511,73.77535,1
+ma_0120,4,False,False,ujoy,mhi_official_pdf,mhi_ma_02747,"Chintamani Bunglow, Behind Riddhi Siddhi Society, Bavdhan",UJOY,ujoy,18.51101,73.7754,1
+ma_0120,4,False,False,ujoy,mhi_official_pdf,mhi_ma_02748,"Chintamani Bunglow, Behind Riddhi Siddhi Society, Maratha Mandir Lane, Bavdhan",UJOY,ujoy,18.51101,73.7754,1
+ma_0120,4,False,False,ujoy,mhi_official_pdf,mhi_ma_02749,"Chintamani Bunglow, Behind Riddhi Siddhi Society, Next To Little Millennium School, Bavdhan",UJOY,ujoy,18.511,73.77541,1
+ma_0122,3,False,False,ujoy,mhi_official_pdf,mhi_ma_02661,Bhoi Aali New English School Near Chapekar Chowk Chinchwad Pune,UJOY,ujoy,18.62763,73.7816,1
+ma_0122,3,False,False,ujoy,mhi_official_pdf,mhi_ma_02662,Bhoi Aali New English School Near Chapekar Chowk Chinchwad Pune,UJOY,ujoy,18.6278,73.78167,1
+ma_0122,3,False,False,ujoy,mhi_official_pdf,mhi_ma_02742,Chinchwad,UJOY,ujoy,18.62764,73.78161,2
+ma_0127,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02693,Brt Road Near Union Atm Adarsh Nagar Kalewadi Pune 17,UJOY,ujoy,18.61744,73.78712,1
+ma_0127,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02694,Brt Road Near Union Bank Atm Adarsh Nagar Kalewadi Pune 17,UJOY,ujoy,18.61743,73.78711,1
+ma_0128,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02702,By Sure Group India Jai Ganesh Vision Shop No 1 A Wing Akurdi,UJOY,ujoy,18.64665,73.7846,1
+ma_0128,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02988,Jay Ganesh Vision A Wing Shop No 2 Akurdi,UJOY,ujoy,18.64683,73.78479,1
+ma_0129,3,False,False,ujoy,mhi_official_pdf,mhi_ma_02711,Chakan,UJOY,ujoy,18.76912,73.86692,2
+ma_0129,3,False,False,ujoy,mhi_official_pdf,mhi_ma_02714,Chakan Tal Khed Dis Pune Srinath Automotive,UJOY,ujoy,18.7688,73.86691,1
+ma_0129,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03241,Nashik Pune Highway Chakan,UJOY,ujoy,18.7686,73.86658,1
+ma_0134,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02763,"D Building, Swaraj Complex, Opp Dutta Mandir , Wadgaonsheri",UJOY,ujoy,18.54639,73.92162,1
+ma_0134,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03925,"Swaraj Complex, Opp. Datta Mandir, Wadgainsheri",UJOY,ujoy,18.54624,73.92182,1
+ma_0137,3,False,False,ujoy,mhi_official_pdf,mhi_ma_02787,Datta Mandir Road,UJOY,ujoy,18.5954,73.76177,2
+ma_0137,3,False,False,ujoy,mhi_official_pdf,mhi_ma_04044,Wakad Datta Mandir Road,UJOY,ujoy,18.5951,73.7616,1
+ma_0137,3,False,False,ujoy,mhi_official_pdf,mhi_ma_04045,Wakad Datta Mnadir Road,UJOY,ujoy,18.59543,73.76173,1
+ma_0140,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02797,Dattnagar Birla Hospital Thergaon Pune 33,UJOY,ujoy,18.6234,73.77498,1
+ma_0140,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02798,Dattnager ( Birla Hospital )Thergaon Pune 33,UJOY,ujoy,18.62351,73.77485,1
+ma_0144,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02811,Dhanori Jakat Naka Kalvad Road,UJOY,ujoy,18.59528,73.90754,1
+ma_0144,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03023,Kalvad Road Jakat Naka Dhanori,UJOY,ujoy,18.59446,73.90726,1
+ma_0145,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02828,Eclectica Home,UJOY,ujoy,18.59546,73.79887,2
+ma_0145,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02829,Eclectica Homes,UJOY,ujoy,18.59505,73.79899,1
+ma_0147,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02836,F Swiss County Thergaon,UJOY,ujoy,18.61612,73.77969,1
+ma_0147,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02849,G2 Swiss County Thergaon,UJOY,ujoy,18.61665,73.77904,1
+ma_0152,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02866,Gangotri Apartment Sukh Sagar Nagar Near Ambamata Mandir,UJOY,ujoy,18.45598,73.86758,1
+ma_0152,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03867,Sr No 15 Sukh Sagar Nagar Near Amba Mata Mandir Gangotri Aaartment,UJOY,ujoy,18.45619,73.86738,1
+ma_0155,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02885,"Gayatrree Legacy , Dehu-Alandi Brts Road, Chikhali, Pimpri-Chinchwad,",UJOY,ujoy,18.68139,73.83176,1
+ma_0155,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02886,"Gayatrree Legacy, Dehu-Alandi Brts Road, Chikhali, Pimpri-Chinchwad,",UJOY,ujoy,18.68101,73.83191,2
+ma_0156,3,False,False,ujoy,mhi_official_pdf,mhi_ma_02891,Gharware,UJOY,ujoy,18.51261,73.83813,1
+ma_0156,3,False,False,ujoy,mhi_official_pdf,mhi_ma_02892,Gharware Metro Station,UJOY,ujoy,18.51198,73.8376,1
+ma_0156,3,False,False,ujoy,mhi_official_pdf,mhi_ma_02893,Gharware Metro Station,UJOY,ujoy,18.51199,73.83762,1
+ma_0157,3,False,False,ujoy,mhi_official_pdf,mhi_ma_02895,Ghule Nagar Near Vishnu Puram Garden Vadgaon Bk,UJOY,ujoy,18.46302,73.82511,1
+ma_0157,3,False,False,ujoy,mhi_official_pdf,mhi_ma_02896,Ghule Nagar Near Vishnu Puran Gardan Vadgaon,UJOY,ujoy,18.46329,73.82505,1
+ma_0157,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03716,Shop No 2 Shri Swami Samarth Nagar Near Ghule Nagar Vadgaon Bk,UJOY,ujoy,18.46305,73.82515,1
+ma_0162,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02922,H S Enterprises Opposite Open Theater M. G Road,UJOY,ujoy,20.70762,77.00043,1
+ma_0162,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03128,"M.G Road, Infornt Of Open Theatre",UJOY,ujoy,20.70779,77.00042,1
+ma_0163,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02960,"Immanuel Homes, Plot Nos. 146 (+) 147, Survey No. 234/A, Lane No. 2/B, Sanjay Park, Airport Road",UJOY,ujoy,18.57101,73.90186,1
+ma_0163,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03441,"Plot Nos. 146 (+) 147, Survey No. 234/A, Sanjay Park, Airport Road, Pune - 411032",UJOY,ujoy,18.57108,73.90182,1
+ma_0165,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02985,Jaulke Vani,UJOY,ujoy,20.20822,73.95418,2
+ma_0165,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02986,Jaulke Vani,UJOY,ujoy,20.20831,73.95416,2
+ma_0166,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02994,Jj Nagar Opp Someshwar Misal Epic Soc Kesnand Wagholi Road Wagholi 412207,UJOY,ujoy,18.58032,73.98954,1
+ma_0166,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03063,Kesnand Road Wagholi,UJOY,ujoy,18.57963,73.98942,1
+ma_0167,2,False,False,ujoy,mhi_official_pdf,mhi_ma_02996,Joy E Bike Dhavde Vasti Bhosari,UJOY,ujoy,18.63207,73.84986,1
+ma_0167,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03588,Sanket Motors Dhavde Vasti Bhosari,UJOY,ujoy,18.6323,73.85032,1
+ma_0169,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03011,Kalewadi,UJOY,ujoy,18.61789,73.79105,2
+ma_0169,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03143,Main Road Pachpir Chowk Near By Khushi 2 Hotel Kalewadi,UJOY,ujoy,18.61753,73.79067,1
+ma_0170,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03013,Kalewadi Madhe Nagar Krishna Garden,UJOY,ujoy,18.61605,73.79294,1
+ma_0170,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03083,Krishna Garden Nadenagar Kalewadi Pune 17,UJOY,ujoy,18.61601,73.7929,1
+ma_0170,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03087,Krushna Garden Nade Nagar Kalewadi Shop No 18,UJOY,ujoy,18.61585,73.79292,1
+ma_0170,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03686,Shop No 10 Krishna Garden Nadhenagar Pune 17 Beside Bank Of Baroda Atm,UJOY,ujoy,18.61621,73.79296,1
+ma_0171,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03016,Kalewadi Road Opp Rohan Wines,UJOY,ujoy,18.61886,73.79306,1
+ma_0171,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03017,Kalewadi Road Opp Rohan Wines,UJOY,ujoy,18.61887,73.79305,1
+ma_0173,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03045,"Kaspate Vasti, Wakad",UJOY,ujoy,18.59586,73.77127,1
+ma_0173,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03046,Kaspate Wasti,UJOY,ujoy,18.5957,73.77169,1
+ma_0174,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03047,"Kaspate Wasti,Wakad",UJOY,ujoy,18.59856,73.77674,2
+ma_0174,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03048,"Kaspate Wasti,Wakad",UJOY,ujoy,18.59905,73.77678,1
+ma_0174,3,False,False,ujoy,mhi_official_pdf,mhi_ma_04002,"Vardhaman Dreams,Ph 1,Kaspate Wasti,Wakad",UJOY,ujoy,18.59966,73.7768,2
+ma_0175,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03053,Kasture Chowk,UJOY,ujoy,18.5109,73.86174,1
+ma_0175,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03054,Kasture Chowk,UJOY,ujoy,18.51091,73.86176,1
+ma_0177,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03059,Katraj - Kondhwa Road Bypass Highway Near Indian Oil Petrol Pump,UJOY,ujoy,18.44866,73.86815,1
+ma_0177,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03061,Katraj Kondhwa Road By-Pass Near Indian Oil Petrol Pump,UJOY,ujoy,18.44867,73.86817,1
+ma_0178,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03066,Kharadhi Bypass Opp Balaji Hospital,UJOY,ujoy,18.56381,73.94047,1
+ma_0178,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03067,Kharadi Bypass Near Balaji Hospital Shree Park,UJOY,ujoy,18.56303,73.94062,1
+ma_0178,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03327,Om Sai Washing Centre Opposite Balaji Hospital Kharadi Bypass,UJOY,ujoy,18.5637,73.9405,1
+ma_0179,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03071,Kiwale,UJOY,ujoy,18.66291,73.73021,1
+ma_0179,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03208,Mukai Chowk Kiwale Ravet,UJOY,ujoy,18.66253,73.7306,1
+ma_0183,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03091,"Kumar Surabhi, Opp Sai Baba Mandir, Pune Satara Road",UJOY,ujoy,18.49416,73.85784,1
+ma_0183,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03439,"Plot No.38, Pune Satara Road Opp Saibaba Mandir Pune 9",UJOY,ujoy,18.4941,73.85767,1
+ma_0186,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03099,Kunir Chowk Kunal Icon Road Pimple Saudagar Pune 411027,UJOY,ujoy,18.59147,73.7974,2
+ma_0186,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03100,Kunir Chowk Kunal Icon Road Pimple Saudagar Pune 411027,UJOY,ujoy,18.59147,73.79739,2
+ma_0188,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03125,"Ludric Stop, Mardes Vaze Ali, Sopara Nirmal Road,Nallasopara West",UJOY,ujoy,19.41294,72.78828,1
+ma_0188,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03660,Shop No 04 Ludrik Stop Sopara Nirmal Road Nalasopara West,UJOY,ujoy,19.41297,72.78825,1
+ma_0193,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03205,Much More Soc Tingre Nagar Road 14 Choudhary Nagar Dhanori,UJOY,ujoy,18.58368,73.89695,1
+ma_0193,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03206,Much More Society Tingre Nagar Road No14 Choudhary Nagar Dhanori,UJOY,ujoy,18.584,73.89687,1
+ma_0196,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03222,Nagar Parishad Wardha,UJOY,ujoy,20.74783,78.60715,1
+ma_0196,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03223,Nagar Parishad Wardha,UJOY,ujoy,20.74785,78.60714,2
+ma_0202,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03316,Nl Dalmia,UJOY,ujoy,19.26949,72.87127,2
+ma_0202,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03317,Nl Dalmia,UJOY,ujoy,19.26953,72.87129,1
+ma_0203,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03330,"Omkar Nivas, Sr. No. 85/2A/62, Suvarna Yog Colone Beside Nilgiri Nest, On 45 Main Street Nashik Phata, Near Kalpataru Estate, Phase 1",UJOY,ujoy,18.60021,73.81401,1
+ma_0203,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03331,"Omkar Niwas, Sr. No. 85/2A/62, Suvarna Yog Colone Beside Nilgiri Nest, On 45 Main Street Nashik Phata, Near Kalpataru Estate, Phase 1",UJOY,ujoy,18.60021,73.81401,1
+ma_0205,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03343,Opp Stella Maris School Datta Nagar Lane No 3 Wadgaon Sheri,UJOY,ujoy,18.54679,73.92343,1
+ma_0205,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03871,Sr No 2 Datta Nagar,UJOY,ujoy,18.54623,73.92325,1
+ma_0206,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03365,Pap D-20 Ttc Industrial Area Turbhe Midc Rd Sanpada,UJOY,ujoy,19.06303,73.02509,1
+ma_0206,2,False,False,ujoy,mhi_official_pdf,mhi_ma_04121,"Limra Motors, Pap D-20, Ttc Industrial Area, Sanpada, Turbhe, Navi Mumbai, Maharashtra 400705",UJOY,ujoy,19.06309,73.02523,1
+ma_0207,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03367,Park Royal Society Near Kokne Chowk Pimple Saudagar,UJOY,ujoy,18.5989,73.78526,1
+ma_0207,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03368,Park Royal Society Near Kokne Chowk Pimple Saudagar,UJOY,ujoy,18.59896,73.78535,2
+ma_0207,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03369,Park Royal Society Near Kokne Chowk Pimple Saudagar 411027,UJOY,ujoy,18.59901,73.78518,2
+ma_0208,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03380,Paud Phata Karve Road Opp Butte Patil Complex,UJOY,ujoy,18.50571,73.82464,1
+ma_0208,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03381,Paud Phata Karve Road Opp Butte Patil Complex,UJOY,ujoy,18.50571,73.82462,1
+ma_0210,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03403,Pimple Saudagar,UJOY,ujoy,18.60046,73.80438,2
+ma_0210,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03405,Pimplesaudagar,UJOY,ujoy,18.60012,73.80424,2
+ma_0210,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03553,S No 8 2 Pimple Saudagar Pune 27,UJOY,ujoy,18.60125,73.80402,1
+ma_0210,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03565,Sai Atharva Society Pimple Saudagar,UJOY,ujoy,18.60074,73.80506,1
+ma_0211,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03416,Plot 5 Shop 3 4 5 Near Laxmi Narayan Hall Wardha Road Somalwada,UJOY,ujoy,21.10693,79.06882,1
+ma_0211,2,False,False,ujoy,mhi_official_pdf,mhi_ma_04176,"Plot 5, Shop 3,4,5, Near Laxmi Narayan Hall , Wardha Road",UJOY,ujoy,21.10693,79.06879,1
+ma_0212,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03419,"Plot No 123, Lane No 4, Mahatma Society, Kothrud Pune_411038",UJOY,ujoy,18.4984,73.79758,1
+ma_0212,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03420,"Plot No 123, Lane No-4, Mahatma Society Near Gandhi Bhavan, Kothrud, Pune-411038",UJOY,ujoy,18.49834,73.79813,1
+ma_0215,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03445,Pmc Building,UJOY,ujoy,18.52401,73.85298,1
+ma_0215,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03475,Pune Municipal Corporation,UJOY,ujoy,18.524,73.85299,1
+ma_0215,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03476,Pune Municipal Corporation Building,UJOY,ujoy,18.52394,73.85344,1
+ma_0217,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03464,Punavale,UJOY,ujoy,18.63709,73.74021,1
+ma_0217,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03488,Punvle,UJOY,ujoy,18.63768,73.73985,1
+ma_0219,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03472,Pune Anandi Road,UJOY,ujoy,18.66768,73.88998,1
+ma_0219,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03473,Pune Anandi Road Near Kale Petrol Pump,UJOY,ujoy,18.66788,73.89017,1
+ma_0220,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03479,Pune Nashik Highway Chandoli Fata,UJOY,ujoy,18.84672,73.88373,1
+ma_0220,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03480,Pune Nashik Highway Chandoli Fata Rajguri Nagar,UJOY,ujoy,18.84708,73.88357,2
+ma_0222,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03498,Rahatani,UJOY,ujoy,18.60056,73.79028,1
+ma_0222,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03501,Rahatani Road,UJOY,ujoy,18.59999,73.79042,1
+ma_0224,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03555,S.No 43 Gaon Near Lion Point Lonavala Pune 410406,UJOY,ujoy,18.68656,73.39273,1
+ma_0224,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03840,Sno 43 Athvan Gaon Near Lion Point Lonavala Pune 410406- Charger-1,UJOY,ujoy,18.68669,73.39323,1
+ma_0224,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03841,Sno 43 Athvan Gaon Near Lion Point Lonavala Pune 410406- Charger-2,UJOY,ujoy,18.68661,73.39331,1
+ma_0224,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03842,Sno 43 Athvan Gaon Near Lion Point Lonavala Pune 410406- Charger-3,UJOY,ujoy,18.68669,73.39325,1
+ma_0227,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03632,Shiv Road Jadhavwadi Chikhali,UJOY,ujoy,18.67051,73.83051,1
+ma_0227,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03635,Shiv Rod Jadhavwadi Chikhali,UJOY,ujoy,18.67051,73.83062,2
+ma_0229,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03637,Shiva Height Ph 2 Kunal Icon Road Pimple Saudagar,UJOY,ujoy,18.59247,73.79829,1
+ma_0229,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03638,Shiva Height Ph 2 Kunal Icon Road Pimple Saudagar,UJOY,ujoy,18.59266,73.79831,2
+ma_0230,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03643,Shivraj Nagar 1,UJOY,ujoy,18.60158,73.78237,1
+ma_0230,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03644,Shivraj Nagar 1 Rahatni,UJOY,ujoy,18.60155,73.78241,1
+ma_0230,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03647,Shivraj Nagar Lane-1 Rahatani,UJOY,ujoy,18.60181,73.78167,1
+ma_0230,4,False,False,ujoy,mhi_official_pdf,mhi_ma_03648,Shivraj Nagar Rahatani,UJOY,ujoy,18.60227,73.78154,2
+ma_0231,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03652,"Shop #1, Sai Dezire, Pimple Saudagar",UJOY,ujoy,18.59331,73.80363,1
+ma_0231,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03762,"Shop No 6 , Sai Dezire , Pimple Saudagar",UJOY,ujoy,18.59364,73.80382,1
+ma_0232,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03653,Shop 1 Xenia Kolte Patil Downtown Kharadi,UJOY,ujoy,18.56062,73.94505,1
+ma_0232,3,False,False,ujoy,mhi_official_pdf,mhi_ma_03682,Shop No 1 Xenia Building Kolte Patil Kharadi,UJOY,ujoy,18.56069,73.94509,1
+ma_0232,3,False,False,ujoy,mhi_official_pdf,mhi_ma_04065,"Xenia Shop No 18, Kolte Patil Downtown, 14, Opposite Victorious Kids School & Kothari International School Karadi, Ashoka Nagar, Kharadi, Pune, Maharashtra 411014 16 M",UJOY,ujoy,18.56098,73.94445,1
+ma_0234,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03698,Shop No 16 Arsiwala Compound St Mary Road Tadwadi Mazgaon,UJOY,ujoy,18.96816,72.83796,1
+ma_0234,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03700,"Shop No 16, Arsiwala Compound, Saint Mary Road, Tadwadi, Mazgaon.",UJOY,ujoy,18.96849,72.83769,1
+ma_0235,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03708,"Shop No 2 , Nehru Nagar ,Near Arcade Earth ,Kanjurmarg (E",UJOY,ujoy,19.12954,72.93345,1
+ma_0235,2,False,False,ujoy,mhi_official_pdf,mhi_ma_04165,"Shop No 2 Nehru Nagar , Beside Arcade Earth Building, Kanjurmarg ( E) Mumbai 400042",UJOY,ujoy,19.12946,72.93342,1
+ma_0239,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03766,"Shop No 6,7,8 Ishana 2Co. Op. Hsg Soc. Opp. Lohiya Jain It Park Chandani Chowl Kothrud Pune",UJOY,ujoy,18.50823,73.78978,1
+ma_0239,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03768,Shop No 678 Ishana 2 Co Op Hsg Soc Opp Lohiya Jain It Park Chandani Chowk Kothrud,UJOY,ujoy,18.50813,73.78981,1
+ma_0242,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03857,Sr 15/A Devram Memories Opp Rio Fitness Club Nanded Phata,UJOY,ujoy,18.45425,73.79371,1
+ma_0242,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03868,Sr No 15/A Devram Memorise Opp Rio Fitness Club Nanded Phata,UJOY,ujoy,18.45429,73.79369,1
+ma_0250,2,False,False,ujoy,mhi_official_pdf,mhi_ma_03971,"Tmc Shop 49/50, Anand Nagar, Near Dmart, Ghodbunder Road,Thane 400615",UJOY,ujoy,19.26125,72.96866,1
+ma_0250,2,False,False,ujoy,mhi_official_pdf,mhi_ma_04173,Tmc Shops 49/50 Anand Nagar Ghodbunder Road Service Road Near Dmart Thane 400615,UJOY,ujoy,19.26138,72.96858,1
+ma_0254,3,False,False,ujoy,mhi_official_pdf,mhi_ma_04058,Wing R&S Venkatesh Graffiti Keshavnagar,UJOY,ujoy,18.53262,73.93697,1
+ma_0254,3,False,False,ujoy,mhi_official_pdf,mhi_ma_04059,"Wing R&S, Venkatesh Graffiti Housing Society",UJOY,ujoy,18.53209,73.93725,2
+ma_0254,3,False,False,ujoy,mhi_official_pdf,mhi_ma_04060,Wing Rs Venkatesh Graffiti Keshavnagar,UJOY,ujoy,18.53268,73.9371,1
+ma_0257,2,False,False,ujoy,mhi_official_pdf,mhi_ma_04088,Shop 08 Precious Residency Opp Dmart Ready Sector 19 Kamothe,UJOY,ujoy,19.01262,73.09218,1
+ma_0257,2,False,False,ujoy,mhi_official_pdf,mhi_ma_04089,Shop 8 Precious Residency Sector 19 Opp Dmart Ready Kamothe,UJOY,ujoy,19.01266,73.09211,1
+ma_0258,2,False,False,ujoy,mhi_official_pdf,mhi_ma_04120,"Bhima Tower, Plot No.109,/Sec.50(New), Seawoods, Navi Mumbai",UJOY,ujoy,19.01453,73.02338,1
+ma_0258,2,False,False,ujoy,mhi_official_pdf,mhi_ma_04125,"Shop No.1, Bheema Tower, Plot No.109, Sec.50( New ) Seawoods, Navi Mumbai",UJOY,ujoy,19.01454,73.02341,1
+ma_0261,2,False,False,ujoy,mhi_official_pdf,mhi_ma_04145,My Choice Shop No 8 Yashoda Balaram Patil Apartment D G Complex Sabe Diva East Thane 400612,UJOY,ujoy,19.18335,73.03892,1
+ma_0261,2,False,False,ujoy,mhi_official_pdf,mhi_ma_04146,"My Choice, Shop No. 8, Yashoda Balaram Patil Apartment D G Complex Sabe Diva East 400612, Maharashtra",UJOY,ujoy,19.18334,73.03893,1

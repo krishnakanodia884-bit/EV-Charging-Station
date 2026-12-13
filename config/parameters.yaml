@@ -1,0 +1,260 @@
+# EV Infra Map India — Versioned Model & Policy Parameters
+# All assumptions, policy norms, and scenario definitions live here.
+# Every parameter carries source, version, date, and data_origin.
+
+meta:
+  schema_version: "1.0.0"
+  updated_at: "2026-12-09"
+  project: "EV Infra Map India (Techfest 2026-27 · Team Caffeine and Code)"
+  random_seed: 42
+  crs_storage: "EPSG:4326"
+  crs_metric_west: "EPSG:32643"
+  crs_metric_national: "EPSG:7755"
+
+states:
+  maharashtra:
+    name: "Maharashtra"
+    bbox: [15.60, 72.60, 22.10, 80.95] # [south, west, north, east]
+    expected_districts: 35
+    expected_rtos: 58
+    cities: ["Mumbai", "Pune", "Nagpur", "Nashik", "Thane", "Chhatrapati Sambhajinagar"]
+  karnataka:
+    name: "Karnataka"
+    bbox: [11.50, 74.00, 18.50, 78.60]
+    expected_districts: 31
+    cities: ["Bengaluru", "Mysuru", "Hubballi-Dharwad", "Mangaluru", "Belagavi"]
+
+norms:
+  mop_2022:
+    label: "MoP Consolidated Guidelines (Jan 2022)"
+    urban_grid_km: 3.0
+    urban_cell_area_km2: 9.0
+    corridor_spacing_km: 25.0
+    hdv_corridor_spacing_km: 100.0
+    h3_resolution: 7
+    source: "Ministry of Power Revised Consolidated Guidelines, 14 Jan 2022"
+    version: "2022.1"
+    date: "2022-01-14"
+    data_origin: "observed"
+  mop_2024:
+    label: "MoP / BEE Revised Guidelines (2024 toward FY2030)"
+    urban_grid_km: 1.0
+    urban_cell_area_km2: 1.0
+    corridor_spacing_km: 20.0
+    hdv_corridor_spacing_km: 100.0
+    h3_resolution: 8
+    source: "Ministry of Power / BEE Revised Guidelines, June 2024"
+    version: "2024.1"
+    date: "2024-06-01"
+    data_origin: "observed"
+
+supply:
+  non_operational_share:
+    value: 0.18
+    source: "MHI Parliament Reply (March 2026: ~22,753 operational of 27,737 installed)"
+    version: "2026.03"
+    date: "2026-03-01"
+    data_origin: "observed"
+  winsorise_max_chargers_per_station:
+    value: 12
+    source: "Data audit outlier cap (e.g., OSM Sangli capacity=60 outlier)"
+    version: "1.0"
+    date: "2026-12-07"
+    data_origin: "assumed"
+  entity_resolution:
+    block_radius_m: 180.0
+    strict_radius_m: 100.0
+    far_similarity_threshold: 82.0
+    similarity_threshold: 68.0
+    close_distance_m: 25.0
+    close_similarity_threshold: 45.0
+    tighten_same_source: true
+    same_source_min_name_sim: 72.0
+    source_priority:
+      mhi_official_pdf: 1
+      open_charge_map: 2
+      openstreetmap: 3
+    confidence_weights:
+      source_agreement: 0.55
+      attribute_completeness: 0.45
+    source: "Round 1 Methodology §4.1 (BallTree + RapidFuzz + NetworkX; tuned 180 m cross-CPO alias matching)"
+    version: "1.1"
+    date: "2026-12-10"
+    data_origin: "assumed"
+
+urban_extent:
+  proxy_urban_share_default: 0.12
+  proxy_urban_share_metro: 0.85
+  metro_keywords: ["Mumbai", "Bengaluru Urban"]
+  source: "Area proxy pending GHSL/WorldCover raster join"
+  version: "1.0"
+  date: "2026-12-07"
+  data_origin: "modelled"
+
+vehicle_classes:
+  source: "JMK Research FY2026, VAHAN State Profile, IESA, BEE, ICAT & NITI Aayog studies"
+  version: "2026.2"
+  date: "2026-12-10"
+  classes:
+    e2w:
+      label: "Electric 2-Wheeler"
+      fleet_share_mh: 0.620
+      fleet_share_ka: 0.640
+      daily_energy_kwh: 2.0
+      public_charging_share: 0.15
+      charger_power_kw: 3.3
+      usable_hours: 12.0
+      target_utilisation: 0.35
+      data_origin: "assumed"
+    e3w:
+      label: "Electric 3-Wheeler"
+      fleet_share_mh: 0.135
+      fleet_share_ka: 0.115
+      daily_energy_kwh: 6.5
+      public_charging_share: 0.35
+      charger_power_kw: 7.4
+      usable_hours: 12.0
+      target_utilisation: 0.40
+      data_origin: "assumed"
+    e4w_personal:
+      label: "Electric 4-Wheeler (Personal)"
+      fleet_share_mh: 0.185
+      fleet_share_ka: 0.180
+      daily_energy_kwh: 8.5
+      public_charging_share: 0.30
+      charger_power_kw: 22.0
+      usable_hours: 12.0
+      target_utilisation: 0.40
+      data_origin: "assumed"
+    e4w_fleet:
+      label: "Electric 4-Wheeler (Fleet / Cab)"
+      fleet_share_mh: 0.040
+      fleet_share_ka: 0.045
+      daily_energy_kwh: 28.0
+      public_charging_share: 0.75
+      charger_power_kw: 50.0
+      usable_hours: 14.0
+      target_utilisation: 0.45
+      data_origin: "assumed"
+    ebus:
+      label: "Electric Bus"
+      fleet_share_mh: 0.005
+      fleet_share_ka: 0.007
+      daily_energy_kwh: 160.0
+      public_charging_share: 0.85
+      charger_power_kw: 120.0
+      usable_hours: 12.0
+      target_utilisation: 0.50
+      data_origin: "assumed"
+    egoods:
+      label: "Electric Goods / LCV"
+      fleet_share_mh: 0.015
+      fleet_share_ka: 0.013
+      daily_energy_kwh: 22.0
+      public_charging_share: 0.55
+      charger_power_kw: 30.0
+      usable_hours: 12.0
+      target_utilisation: 0.40
+      data_origin: "assumed"
+
+class_mix_model:
+  max_deviation_band: 0.30
+  urban_weights:
+    ev_density_rank: 0.45
+    urban_share_rank: 0.35
+    rto_count_rank: 0.20
+  urban_elasticity:
+    e2w: -0.18
+    e3w: -0.08
+    e4w_personal: 0.45
+    e4w_fleet: 0.55
+    ebus: 0.65
+    egoods: 0.05
+  corridor_elasticity:
+    e2w: -0.05
+    e3w: 0.05
+    e4w_personal: 0.05
+    e4w_fleet: 0.25
+    ebus: 0.20
+    egoods: 0.45
+  source: "Bounded non-charger covariate disaggregation anchored to state VAHAN/JMK shares via RAS"
+  version: "1.0"
+  date: "2026-12-10"
+  data_origin: "modelled"
+
+ahp:
+  source: "Round 1 AHP Policy Priority Exercise (CR < 0.10)"
+  version: "1.0"
+  date: "2026-10-30"
+  data_origin: "assumed"
+  max_consistency_ratio: 0.10
+  criteria:
+    - lens_a_supply_demand
+    - lens_b_urban_norm
+    - lens_c_corridor_norm
+    - exposure_traffic
+    - population_urbanisation
+    - grid_readiness
+  pairwise_matrix:
+    - [1.0,   2.0,   2.0,   3.0,   4.0,   5.0]
+    - [0.5,   1.0,   1.0,   2.0,   3.0,   4.0]
+    - [0.5,   1.0,   1.0,   2.0,   2.0,   3.0]
+    - [0.333, 0.5,   0.5,   1.0,   1.0,   2.0]
+    - [0.25,  0.333, 0.5,   1.0,   1.0,   2.0]
+    - [0.2,   0.25,  0.333, 0.5,   0.5,   1.0]
+
+sensitivity:
+  monte_carlo_draws: 1000
+  dirichlet_concentration: 45.0
+  requirement_mc_draws: 500
+  source: "Round 1 Methodology §4.2 & §4.6"
+  version: "1.0"
+  date: "2026-12-09"
+  data_origin: "modelled"
+
+forecast:
+  base_fy: 2026
+  target_fy: 2030
+  backtest_train_end_fy: 2024
+  backtest_test_fys: [2025, 2026]
+  historical_fy: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
+  historical_index: [0.090, 0.140, 0.240, 0.410, 0.610, 0.800, 1.000]
+  min_baseline_mult: 2.2
+  min_conservative_ratio: 0.78
+  max_conservative_ratio: 0.88
+  min_accelerated_ratio: 1.15
+  source: "VAHAN state aggregate historical curve fit + PM E-DRIVE scenario bands"
+  version: "1.1"
+  date: "2026-12-10"
+  data_origin: "modelled"
+  scenarios:
+    conservative:
+      label: "Conservative"
+      saturation_k_mult: 3.4
+      logistic_r: 0.42
+      policy_uplift: 0.90
+      fallback_multiplier: 2.4
+    baseline:
+      label: "Baseline"
+      saturation_k_mult: 4.8
+      logistic_r: 0.52
+      policy_uplift: 1.00
+      fallback_multiplier: 3.2
+    accelerated:
+      label: "Accelerated (PM E-DRIVE)"
+      saturation_k_mult: 6.5
+      logistic_r: 0.62
+      policy_uplift: 1.15
+      fallback_multiplier: 4.2
+
+optimiser:
+  urban_service_radius_km: 2.5
+  corridor_service_radius_km: 12.5
+  default_budget_sites: 35
+  max_sites_per_district: 5
+  corridor_snap_buffer_m: 2500.0
+  grid_readiness_max_substation_km: 15.0
+  source: "Round 1 Methodology §4.4 (MCLP + PM E-DRIVE priority sites)"
+  version: "1.0"
+  date: "2026-12-09"
+  data_origin: "modelled"

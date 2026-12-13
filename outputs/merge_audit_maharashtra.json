@@ -1,0 +1,12 @@
+{
+  "state": "maharashtra",
+  "raw_records": 4435,
+  "master_stations": 4099,
+  "multi_member_clusters": 262,
+  "sampled_clusters": 100,
+  "mixed_operator_clusters": 12,
+  "clusters_gt_4_members": 4,
+  "weak_text_distance_only_edges": 0,
+  "total_merged_edges": 428,
+  "audit_csv": "outputs/merge_audit_maharashtra.csv"
+}

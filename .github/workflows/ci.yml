@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Secret hygiene check
+        run: python -m tools.check_secrets
+
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.lock
+
+      - name: Run unit and API test suite
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Smoke test live FastAPI server
+        run: |
+          python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 &
+          SERVER_PID=$!
+          sleep 6
+          curl -sf "http://127.0.0.1:8000/api/health"
+          curl -sf "http://127.0.0.1:8000/api/districts?state=maharashtra" > /dev/null
+          curl -sf "http://127.0.0.1:8000/api/districts?state=karnataka" > /dev/null
+          kill $SERVER_PID

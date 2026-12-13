@@ -1,0 +1,22 @@
+# Python & Environments
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Secrets & Local Config
+.env
+*.key
+
+# Raw External Data, Legacy Archives & Runtime Logs
+data/raw/
+archive/
+111.zip
+logs/*.log
+.DS_Store
+Thumbs.db

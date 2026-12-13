@@ -1,0 +1,41 @@
+{
+  "state": "karnataka",
+  "selected_model": "urban_plus_nh_proportional_baseline",
+  "model": "urban_plus_nh_proportional_baseline",
+  "exploratory_check_only": true,
+  "gbm_beats_baseline": false,
+  "feature_cols": [
+    "area_km2",
+    "nh_corridor_km",
+    "substation_proxy_count",
+    "urban_area_proxy_km2"
+  ],
+  "n_districts": 29,
+  "n_splits": 5,
+  "cv_rmse_pcde": 36617.62,
+  "cv_mape_pct": 48.35,
+  "baseline_name": "urban_area_plus_nh_km_proportional_split",
+  "baseline_cv_rmse_pcde": 33482.21,
+  "baseline_cv_mape_pct": 68.91,
+  "permutation_importance": {
+    "area_km2": 0.0849,
+    "nh_corridor_km": 1.1389,
+    "substation_proxy_count": 0.0137,
+    "urban_area_proxy_km2": 0.1529
+  },
+  "e2w_share_min": 0.5851,
+  "e2w_share_max": 0.7075,
+  "e2w_share_std": 0.0319,
+  "class_data_origin": "modelled",
+  "total_ev": 860000,
+  "state_class_totals": {
+    "e2w": 550400,
+    "e3w": 98897,
+    "e4w_personal": 154799,
+    "e4w_fleet": 38701,
+    "ebus": 6020,
+    "egoods": 11183
+  },
+  "total_pcde_4w_equiv": 1000628.6,
+  "total_public_energy_kwh_day": 2551603.6
+}

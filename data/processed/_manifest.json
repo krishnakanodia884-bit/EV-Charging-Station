@@ -1,0 +1,872 @@
+{
+  "steps": {
+    "00_audit": {
+      "ran_at": "2026-12-09T13:19:27.384020+00:00",
+      "inputs": [
+        "data\\processed\\chargers_enriched_maharashtra.parquet",
+        "data\\processed\\chargers_master_maharashtra.parquet",
+        "data\\processed\\chargers_raw_maharashtra.parquet",
+        "data\\processed\\mh_district_baseline.parquet",
+        "data\\processed\\mh_district_scored.geojson",
+        "data\\processed\\mh_district_scored.parquet",
+        "data\\processed\\tata_benchmark_clean.parquet",
+        "data\\processed\\vahan_mh_district.parquet",
+        "data\\processed\\vahan_mh_rto.parquet",
+        "data\\raw\\geoBoundaries-IND-ADM2_simplified.geojson"
+      ],
+      "outputs": {
+        "docs\\DATA_AUDIT.md": {
+          "exists": true,
+          "size_bytes": 16110,
+          "sha256": "3f3cfcc3a436648d82c693db93d7c20ccb133243c6efee3364d05c66c38d2cc8"
+        }
+      },
+      "metrics": {
+        "files_audited": 10
+      }
+    },
+    "01_ingest_chargers_maharashtra": {
+      "ran_at": "2026-12-10T06:00:56.193243+00:00",
+      "inputs": [],
+      "outputs": {
+        "data\\processed\\chargers_raw_maharashtra.parquet": {
+          "exists": true,
+          "size_bytes": 380823,
+          "sha256": "8947d12acc6cc64c569289a59f86cb5f6b3525978f0a116e3d85150a9085bf78"
+        },
+        "outputs\\ingest_sources_maharashtra.json": {
+          "exists": true,
+          "size_bytes": 2059,
+          "sha256": "eb1bcfa6316641fc30c3faff45f1739c0fd012e47fb886f6e5a9d3eb9de2b729"
+        }
+      },
+      "metrics": {
+        "records": 4435,
+        "sources": {
+          "mhi_official_pdf": 4177,
+          "open_charge_map": 167,
+          "openstreetmap": 91
+        },
+        "ocm_live": 0,
+        "osm_live": 0
+      }
+    },
+    "01b_clean_tata_benchmark": {
+      "ran_at": "2026-12-09T13:26:27.630193+00:00",
+      "inputs": [
+        "EV_OOP_Project\\tata_ev_stations.csv"
+      ],
+      "outputs": {
+        "data\\processed\\tata_benchmark_clean.parquet": {
+          "exists": true,
+          "size_bytes": 334012,
+          "sha256": "5638d996fa10962c800a80e399f193147cceb9cab93d8f61bc5c559bb7171588"
+        }
+      },
+      "metrics": {
+        "rows": 2573
+      }
+    },
+    "01c_vahan_maharashtra": {
+      "ran_at": "2026-12-09T13:26:27.977217+00:00",
+      "inputs": [
+        "data\\processed\\vahan_mh_rto.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\vahan_mh_district.parquet": {
+          "exists": true,
+          "size_bytes": 13753,
+          "sha256": "58fb3c2dece98b485d9ebd884b670d89f68d7de9127fcc0ea40567768eed177e"
+        },
+        "data\\processed\\vahan_mh_district_long.parquet": {
+          "exists": true,
+          "size_bytes": 5913,
+          "sha256": "d03626459cbad237e5c35e618cbd56fb59f3d96ea2827ad441f98906e593d991"
+        }
+      },
+      "metrics": {
+        "rtos": 58,
+        "districts": 35,
+        "total_ev": 682537,
+        "class_data_origin": "modelled"
+      }
+    },
+    "02_entity_resolution_maharashtra": {
+      "ran_at": "2026-12-10T07:35:07.361436+00:00",
+      "inputs": [
+        "data\\processed\\chargers_raw_maharashtra.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\chargers_master_maharashtra.parquet": {
+          "exists": true,
+          "size_bytes": 347906,
+          "sha256": "cce9c4f96288a00a4073cc4ce810db5ecbea02d8444549654c634669c3ea1b3b"
+        },
+        "data\\interim\\er_metrics.json": {
+          "exists": true,
+          "size_bytes": 622,
+          "sha256": "f5489aec2d4dc28b42c894976d8c60d215af97caba7491094e18093799351e5c"
+        }
+      },
+      "metrics": {
+        "classifier": "LogisticRegression",
+        "n_total_pairs": 1498,
+        "n_train_pairs": 1019,
+        "n_test_pairs": 479,
+        "positive_rate": 0.48,
+        "precision": 0.9258,
+        "recall": 0.9217,
+        "f1": 0.9237,
+        "feature_cols": [
+          "dist_m",
+          "name_token_set",
+          "name_jaro_winkler",
+          "op_token_set",
+          "op_jaro_winkler",
+          "blended_sim"
+        ],
+        "label_status": "provisional_rule_seeded",
+        "tata_recall": {
+          "tata_total_public": 248,
+          "matched": 127,
+          "recall_pct": 51.21,
+          "radius_m": 150.0
+        },
+        "raw_records": 4435,
+        "merged_stations": 4099,
+        "multi_source_corroborated": 30
+      }
+    },
+    "03_spatial_join_h3_maharashtra": {
+      "ran_at": "2026-12-10T07:36:14.080287+00:00",
+      "inputs": [
+        "data\\processed\\chargers_master_maharashtra.parquet",
+        "data\\processed\\vahan_mh_district.parquet",
+        "data\\raw\\geoBoundaries-IND-ADM2_simplified.geojson"
+      ],
+      "outputs": {
+        "data\\processed\\chargers_enriched_maharashtra.parquet": {
+          "exists": true,
+          "size_bytes": 382475,
+          "sha256": "19347950d1bd63438123b4625b527ea4a3b072da74bae382cf6d7bbcf068812a"
+        },
+        "data\\processed\\mh_district_baseline.parquet": {
+          "exists": true,
+          "size_bytes": 373714,
+          "sha256": "63a4cb39cb0053a44e7dce33ac6002752c84f254bde5ad176e70cd09c0799402"
+        },
+        "data\\processed\\h3_urban_cells_maharashtra.parquet": {
+          "exists": true,
+          "size_bytes": 1284244,
+          "sha256": "69c5daba73742f7e83c3fad8d236f0825710d6299b8afd0e1e7169e620639068"
+        }
+      },
+      "metrics": {
+        "districts": 35,
+        "public_stations_in_state": 4004,
+        "urban_h3_cells": 13206
+      }
+    },
+    "04_context_layers_maharashtra": {
+      "ran_at": "2026-12-10T07:38:02.506276+00:00",
+      "inputs": [
+        "data\\processed\\mh_district_baseline.parquet",
+        "data\\processed\\h3_urban_cells_maharashtra.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\nh_corridors_maharashtra.parquet": {
+          "exists": true,
+          "size_bytes": 12217,
+          "sha256": "f6d4ea600303828ba53128b47a1345bd71a3d757a6aa6bbd5f78b1073bb3b957"
+        },
+        "data\\processed\\substations_maharashtra.parquet": {
+          "exists": true,
+          "size_bytes": 14759,
+          "sha256": "c17777309ed4e416eb69825aa6a99c5caf380c2785c139ec7b41995e7b5b1e5c"
+        },
+        "data\\processed\\candidate_sites_maharashtra.parquet": {
+          "exists": true,
+          "size_bytes": 871429,
+          "sha256": "adb43aa05ee3631f1d05e9d45f59deaabcdd15e908003d68d91659d65b75fa07"
+        },
+        "data\\processed\\district_context_maharashtra.parquet": {
+          "exists": true,
+          "size_bytes": 6090,
+          "sha256": "192209d923e859d069bc1a5a75ae10909b73eee4e3562c5855a351784337d6a7"
+        }
+      },
+      "metrics": {
+        "corridors": 15,
+        "substations": 150,
+        "candidate_sites": 13737
+      }
+    },
+    "05_ev_disaggregation_maharashtra": {
+      "ran_at": "2026-12-10T07:40:03.743552+00:00",
+      "inputs": [
+        "data\\processed\\mh_district_baseline.parquet",
+        "data\\processed\\district_context_maharashtra.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\mh_district_pcde.parquet": {
+          "exists": true,
+          "size_bytes": 390255,
+          "sha256": "426125c3e7818f72ffc3bd9fdd44a52e257ed83bde2917902760e237fda48d90"
+        },
+        "outputs\\disaggregation_cv_maharashtra.json": {
+          "exists": true,
+          "size_bytes": 1192,
+          "sha256": "911deba9e3da37ca73a098e833529b68034cdd2091893690823ef2cd1cb51612"
+        }
+      },
+      "metrics": {
+        "state": "maharashtra",
+        "selected_model": "GradientBoostingRegressor (exploratory non-VAHAN spatial GroupKFold CV)",
+        "model": "GradientBoostingRegressor (exploratory non-VAHAN spatial GroupKFold CV)",
+        "exploratory_check_only": true,
+        "gbm_beats_baseline": true,
+        "feature_cols": [
+          "area_km2",
+          "nh_corridor_km",
+          "substation_proxy_count",
+          "urban_area_proxy_km2"
+        ],
+        "n_districts": 35,
+        "n_splits": 5,
+        "cv_rmse_pcde": 24634.96,
+        "cv_mape_pct": 84.73,
+        "baseline_name": "urban_area_plus_nh_km_proportional_split",
+        "baseline_cv_rmse_pcde": 24866.1,
+        "baseline_cv_mape_pct": 220.75,
+        "permutation_importance": {
+          "area_km2": 0.0315,
+          "nh_corridor_km": 1.2017,
+          "substation_proxy_count": 0.0546,
+          "urban_area_proxy_km2": 0.0583
+        },
+        "e2w_share_min": 0.584,
+        "e2w_share_max": 0.7286,
+        "e2w_share_std": 0.0431,
+        "class_data_origin": "modelled",
+        "total_ev": 682537,
+        "state_class_totals": {
+          "e2w": 423174,
+          "e3w": 92145,
+          "e4w_personal": 126266,
+          "e4w_fleet": 27303,
+          "ebus": 3412,
+          "egoods": 10237
+        },
+        "total_pcde_4w_equiv": 713656.3,
+        "total_public_energy_kwh_day": 1819823.3
+      }
+    },
+    "06_gap_lenses_maharashtra": {
+      "ran_at": "2026-12-10T07:40:10.240872+00:00",
+      "inputs": [
+        "data\\processed\\mh_district_pcde.parquet",
+        "data\\processed\\chargers_enriched_maharashtra.parquet",
+        "data\\processed\\nh_corridors_maharashtra.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\mh_district_scored.parquet": {
+          "exists": true,
+          "size_bytes": 414980,
+          "sha256": "94a0216d9fcd218c166abb2bdb690708fa41845444e49755233be8c070e9f20d"
+        },
+        "data\\processed\\mh_district_scored.geojson": {
+          "exists": true,
+          "size_bytes": 421785,
+          "sha256": "5a43ae64645d03fa17feb52ff4c48c997101ca1c1c54062415cc6fa86aa81e73"
+        },
+        "data\\processed\\mh_corridor_gaps.parquet": {
+          "exists": true,
+          "size_bytes": 54496,
+          "sha256": "ada54372437e92aac63584e616ded7c1a71641ac9ddf1131effd6eac2610fbd3"
+        },
+        "data\\processed\\mh_corridor_gaps.geojson": {
+          "exists": true,
+          "size_bytes": 574148,
+          "sha256": "825b0aeaa71c22cc7fd4fda13a03dac11d58c28633292be6a0869650ba769978"
+        },
+        "data\\processed\\mh_corridor_summary.parquet": {
+          "exists": true,
+          "size_bytes": 9989,
+          "sha256": "f0e330564806b4feaea86b24d3719dc508a41071e9ed40df7ac90f38bdcbf0e6"
+        }
+      },
+      "metrics": {
+        "districts": 35,
+        "ahp_weights": [
+          0.3486,
+          0.2121,
+          0.1875,
+          0.1032,
+          0.0925,
+          0.0561
+        ],
+        "ahp_cr": 0.0074,
+        "kendall_tau_mc": 0.8959,
+        "moran_i": 0.3587,
+        "moran_p": 0.002,
+        "corridor_segments": 858
+      }
+    },
+    "07_forecast_maharashtra": {
+      "ran_at": "2026-12-10T07:40:13.971422+00:00",
+      "inputs": [
+        "data\\processed\\mh_district_scored.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\mh_forecast_fy30.parquet": {
+          "exists": true,
+          "size_bytes": 13494,
+          "sha256": "c20d5e251ad7d3adfb3f18ece4666d96054ae2193433bf7e8d4b8980f0ad939d"
+        },
+        "outputs\\forecast_backtest_maharashtra.csv": {
+          "exists": true,
+          "size_bytes": 685,
+          "sha256": "af4a5bd35b7a1a5e6848a2881cb714ae0ea4f6c36d952b939672d28fd8f091bf"
+        }
+      },
+      "metrics": {
+        "single_series_assumption": true,
+        "state_backtest_mape_pct": 6.74,
+        "ets_baseline_mape_pct": 5.25,
+        "fy30_baseline_total_ev": 1501576
+      }
+    },
+    "08_requirements_maharashtra": {
+      "ran_at": "2026-12-10T07:40:18.330279+00:00",
+      "inputs": [
+        "data\\processed\\mh_district_scored.parquet",
+        "data\\processed\\mh_forecast_fy30.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\mh_requirements_fy30.parquet": {
+          "exists": true,
+          "size_bytes": 14926,
+          "sha256": "4e68404864445954b95c85366a79d474b749dcbd277f5f50cfccab972b719057"
+        },
+        "data\\processed\\mh_district_scored.parquet": {
+          "exists": true,
+          "size_bytes": 430336,
+          "sha256": "faec2c6ac63a11949f2037a3bdd364795215dcce292659e79c469d9a42a48d7f"
+        },
+        "data\\processed\\mh_district_scored.geojson": {
+          "exists": true,
+          "size_bytes": 445915,
+          "sha256": "2dc21cfec5db05afd24a1a23c722e56f817865b1616cca696eff9c661f84104e"
+        },
+        "outputs\\tornado_sensitivity_maharashtra.png": {
+          "exists": true,
+          "size_bytes": 42602,
+          "sha256": "d467826f771507d40bea07139b634ed013944c039a9b4571ac75dcd39fabee55"
+        }
+      },
+      "metrics": {
+        "baseline_additional_chargers_norm2022": 43628
+      }
+    },
+    "09_site_optimiser_maharashtra_state": {
+      "ran_at": "2026-12-10T07:40:28.185635+00:00",
+      "inputs": [
+        "data\\processed\\mh_district_scored.parquet",
+        "data\\processed\\h3_urban_cells_maharashtra.parquet",
+        "data\\processed\\candidate_sites_maharashtra.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\mh_mclp_sites.parquet": {
+          "exists": true,
+          "size_bytes": 22101,
+          "sha256": "a127dff474b23bf14f06188312cf3716f5d0e70bad9a4245a9d375d578ef5924"
+        },
+        "data\\processed\\mh_mclp_sites.geojson": {
+          "exists": true,
+          "size_bytes": 24958,
+          "sha256": "78f1002dc3a35fd11b70a695929cfdbb0b56c241692d01c277ce3ad944b64cdf"
+        },
+        "outputs\\sites_maharashtra_state.csv": {
+          "exists": true,
+          "size_bytes": 8064,
+          "sha256": "f6058532a565494857af30f550fc40aebcc790c9ddffbb762d9b5fd6f79c689e"
+        },
+        "outputs\\sites_maharashtra_state.xlsx": {
+          "exists": true,
+          "size_bytes": 9725,
+          "sha256": "3a81ee451544ff66fc9e929f6095806827df01070e46f89156149265909e204e"
+        }
+      },
+      "metrics": {
+        "state": "maharashtra",
+        "level": "state",
+        "budget": 35,
+        "selected_sites": 35,
+        "solver": "SciPy-HiGHS-MILP",
+        "service_radius_km": 2.5,
+        "ilp_covered_pct": 6.61,
+        "greedy_covered_pct": 6.61,
+        "pmedian_covered_pct": 4.15,
+        "ilp_gain_over_greedy_pct": 0.0,
+        "ilp_runtime_s": 0.087,
+        "greedy_runtime_s": 0.231
+      }
+    },
+    "11_export_snapshot": {
+      "ran_at": "2026-12-10T07:40:56.506906+00:00",
+      "inputs": [],
+      "outputs": {
+        "snapshot\\offline_snapshot.json": {
+          "exists": true,
+          "size_bytes": 8498558,
+          "sha256": "7612aa0c92ed9c636c75d1fe07c228f330d09b1b8263085b7b083b6d95a2f2be"
+        }
+      },
+      "metrics": {
+        "states": [
+          "maharashtra",
+          "karnataka"
+        ],
+        "districts": 35,
+        "open_public_chargers": 4004,
+        "corridor_segments": 858,
+        "mclp_sites": 35,
+        "tata_public": 248
+      }
+    },
+    "01_ingest_chargers_karnataka": {
+      "ran_at": "2026-12-10T06:07:01.215818+00:00",
+      "inputs": [],
+      "outputs": {
+        "data\\processed\\karnataka\\chargers_raw_karnataka.parquet": {
+          "exists": true,
+          "size_bytes": 444025,
+          "sha256": "46824fe86a39f6f78ff22025312d0b3ad23daebd2d6d3c304c198853f0310bb9"
+        },
+        "outputs\\ingest_sources_karnataka.json": {
+          "exists": true,
+          "size_bytes": 2067,
+          "sha256": "f56e2e3b9ff582632921e675fae25f74bd9cc2477e4506b2477c7accf5f533a3"
+        }
+      },
+      "metrics": {
+        "records": 6234,
+        "sources": {
+          "mhi_official_pdf": 6141,
+          "openstreetmap": 93
+        },
+        "ocm_live": 0,
+        "osm_live": 93
+      }
+    },
+    "01c_vahan_karnataka": {
+      "ran_at": "2026-12-09T13:33:41.363821+00:00",
+      "inputs": [
+        "data\\raw\\geoBoundaries-IND-ADM2_simplified.geojson"
+      ],
+      "outputs": {
+        "data\\processed\\karnataka\\vahan_ka_district.parquet": {
+          "exists": true,
+          "size_bytes": 11662,
+          "sha256": "9a9422dbf3608dd28d749238da5f06e51baf34c402fc7717dd91bc7b7ba1128f"
+        },
+        "data\\processed\\karnataka\\vahan_ka_district_long.parquet": {
+          "exists": true,
+          "size_bytes": 4876,
+          "sha256": "333a0430b4e9f942fc8e097301f2f47b68746d21eaace65f8789ae2ab60f971e"
+        }
+      },
+      "metrics": {
+        "districts": 29,
+        "total_ev": 860000,
+        "data_origin": "modelled"
+      }
+    },
+    "02_entity_resolution_karnataka": {
+      "ran_at": "2026-12-10T07:36:10.187490+00:00",
+      "inputs": [
+        "data\\processed\\karnataka\\chargers_raw_karnataka.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\karnataka\\chargers_master_karnataka.parquet": {
+          "exists": true,
+          "size_bytes": 323003,
+          "sha256": "2e9db7629e4b0751e90946a64c9c4bd18d1d952b9260bd4a218bce2d46ff3539"
+        },
+        "data\\interim\\er_metrics_karnataka.json": {
+          "exists": true,
+          "size_bytes": 623,
+          "sha256": "034961d7aafe8d34dfdf070cacbe1074af71de949588af877f84cb6d32baef5a"
+        }
+      },
+      "metrics": {
+        "classifier": "LogisticRegression",
+        "n_total_pairs": 14283,
+        "n_train_pairs": 9712,
+        "n_test_pairs": 4571,
+        "positive_rate": 0.9028,
+        "precision": 0.9985,
+        "recall": 0.9998,
+        "f1": 0.9992,
+        "feature_cols": [
+          "dist_m",
+          "name_token_set",
+          "name_jaro_winkler",
+          "op_token_set",
+          "op_jaro_winkler",
+          "blended_sim"
+        ],
+        "label_status": "provisional_rule_seeded",
+        "tata_recall": {
+          "tata_total_public": 103,
+          "matched": 48,
+          "recall_pct": 46.6,
+          "radius_m": 150.0
+        },
+        "raw_records": 6234,
+        "merged_stations": 4158,
+        "multi_source_corroborated": 6
+      }
+    },
+    "03_spatial_join_h3_karnataka": {
+      "ran_at": "2026-12-10T07:36:18.121337+00:00",
+      "inputs": [
+        "data\\processed\\karnataka\\chargers_master_karnataka.parquet",
+        "data\\processed\\karnataka\\vahan_ka_district.parquet",
+        "data\\raw\\geoBoundaries-IND-ADM2_simplified.geojson"
+      ],
+      "outputs": {
+        "data\\processed\\karnataka\\chargers_enriched_karnataka.parquet": {
+          "exists": true,
+          "size_bytes": 356683,
+          "sha256": "8e8be49f112ad4464be53572a065333dd2894729dd923623532d1678878c3bbb"
+        },
+        "data\\processed\\karnataka\\ka_district_baseline.parquet": {
+          "exists": true,
+          "size_bytes": 244835,
+          "sha256": "8528d8a846e8c2d7fb82972f3cda0f2ec0bb8f3f018a27021628e09a256e2a8d"
+        },
+        "data\\processed\\karnataka\\h3_urban_cells_karnataka.parquet": {
+          "exists": true,
+          "size_bytes": 1050581,
+          "sha256": "1731049cc5bca1c9ca39464e28ee8789fb0439545df5a337b5098d7d362e3bc0"
+        }
+      },
+      "metrics": {
+        "districts": 29,
+        "public_stations_in_state": 4115,
+        "urban_h3_cells": 10729
+      }
+    },
+    "04_context_layers_karnataka": {
+      "ran_at": "2026-12-10T07:39:06.347539+00:00",
+      "inputs": [
+        "data\\processed\\karnataka\\ka_district_baseline.parquet",
+        "data\\processed\\karnataka\\h3_urban_cells_karnataka.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\karnataka\\nh_corridors_karnataka.parquet": {
+          "exists": true,
+          "size_bytes": 11255,
+          "sha256": "b22660bf9e36155f815e5aa0e5905460a2ad42ccecc93ec08671389f64b7261a"
+        },
+        "data\\processed\\karnataka\\substations_karnataka.parquet": {
+          "exists": true,
+          "size_bytes": 13809,
+          "sha256": "6fbe2f2aff20a2dc5b582604ed2dc435087ba5c3047da89e359e29806f1d770c"
+        },
+        "data\\processed\\karnataka\\candidate_sites_karnataka.parquet": {
+          "exists": true,
+          "size_bytes": 708014,
+          "sha256": "0e8917842149dab9629da233a1247f1e6cb64d3766f9ba71cfe7e99d065b1e21"
+        },
+        "data\\processed\\karnataka\\district_context_karnataka.parquet": {
+          "exists": true,
+          "size_bytes": 5766,
+          "sha256": "a60242cbc30f34c4f93a907ebcc57fd2ba9e656ba5140066652c35311c562ddc"
+        }
+      },
+      "metrics": {
+        "corridors": 10,
+        "substations": 117,
+        "candidate_sites": 11060
+      }
+    },
+    "05_ev_disaggregation_karnataka": {
+      "ran_at": "2026-12-10T07:40:34.206514+00:00",
+      "inputs": [
+        "data\\processed\\karnataka\\ka_district_baseline.parquet",
+        "data\\processed\\karnataka\\district_context_karnataka.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\karnataka\\ka_district_pcde.parquet": {
+          "exists": true,
+          "size_bytes": 261590,
+          "sha256": "1e68df6bf77099bbc8d6307b5300b245cfcda3aed9ec9956c5ebc97f3878b136"
+        },
+        "outputs\\disaggregation_cv_karnataka.json": {
+          "exists": true,
+          "size_bytes": 1121,
+          "sha256": "58247f862395edd83d520c66ddccd641b7fdd8888de85a2d9da77850d6e587cc"
+        }
+      },
+      "metrics": {
+        "state": "karnataka",
+        "selected_model": "urban_plus_nh_proportional_baseline",
+        "model": "urban_plus_nh_proportional_baseline",
+        "exploratory_check_only": true,
+        "gbm_beats_baseline": false,
+        "feature_cols": [
+          "area_km2",
+          "nh_corridor_km",
+          "substation_proxy_count",
+          "urban_area_proxy_km2"
+        ],
+        "n_districts": 29,
+        "n_splits": 5,
+        "cv_rmse_pcde": 36617.62,
+        "cv_mape_pct": 48.35,
+        "baseline_name": "urban_area_plus_nh_km_proportional_split",
+        "baseline_cv_rmse_pcde": 33482.21,
+        "baseline_cv_mape_pct": 68.91,
+        "permutation_importance": {
+          "area_km2": 0.0849,
+          "nh_corridor_km": 1.1389,
+          "substation_proxy_count": 0.0137,
+          "urban_area_proxy_km2": 0.1529
+        },
+        "e2w_share_min": 0.5851,
+        "e2w_share_max": 0.7075,
+        "e2w_share_std": 0.0319,
+        "class_data_origin": "modelled",
+        "total_ev": 860000,
+        "state_class_totals": {
+          "e2w": 550400,
+          "e3w": 98897,
+          "e4w_personal": 154799,
+          "e4w_fleet": 38701,
+          "ebus": 6020,
+          "egoods": 11183
+        },
+        "total_pcde_4w_equiv": 1000628.6,
+        "total_public_energy_kwh_day": 2551603.6
+      }
+    },
+    "06_gap_lenses_karnataka": {
+      "ran_at": "2026-12-10T07:40:39.190245+00:00",
+      "inputs": [
+        "data\\processed\\karnataka\\ka_district_pcde.parquet",
+        "data\\processed\\karnataka\\chargers_enriched_karnataka.parquet",
+        "data\\processed\\karnataka\\nh_corridors_karnataka.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\karnataka\\ka_district_scored.parquet": {
+          "exists": true,
+          "size_bytes": 285246,
+          "sha256": "ec1fed8bb23bd79ee0353af149795293b8aa9658067c5ed06882736fdbb9368c"
+        },
+        "data\\processed\\karnataka\\ka_district_scored.geojson": {
+          "exists": true,
+          "size_bytes": 298093,
+          "sha256": "b04cccd466b3ea9a3bbe343c140b2941e706c9a15586ea06dd61153d9155111a"
+        },
+        "data\\processed\\karnataka\\ka_corridor_gaps.parquet": {
+          "exists": true,
+          "size_bytes": 45253,
+          "sha256": "a607fee70df2e3dc6bcbe4dd7497c3d2cb024814ea51266a7cf80fcd6a197190"
+        },
+        "data\\processed\\karnataka\\ka_corridor_gaps.geojson": {
+          "exists": true,
+          "size_bytes": 448876,
+          "sha256": "bf40c73c15499699ec0b0cefc46655d7d5a779559d485a453d7fd28ed4c28e03"
+        },
+        "data\\processed\\karnataka\\ka_corridor_summary.parquet": {
+          "exists": true,
+          "size_bytes": 9494,
+          "sha256": "fbbf5b110986f0ad67532d7bb8045a10f5323a7c9f0583e4ca2198f06fe9548b"
+        }
+      },
+      "metrics": {
+        "districts": 29,
+        "ahp_weights": [
+          0.3486,
+          0.2121,
+          0.1875,
+          0.1032,
+          0.0925,
+          0.0561
+        ],
+        "ahp_cr": 0.0074,
+        "kendall_tau_mc": 0.8833,
+        "moran_i": 0.4713,
+        "moran_p": 0.002,
+        "corridor_segments": 671
+      }
+    },
+    "07_forecast_karnataka": {
+      "ran_at": "2026-12-10T07:40:42.937963+00:00",
+      "inputs": [
+        "data\\processed\\karnataka\\ka_district_scored.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\karnataka\\ka_forecast_fy30.parquet": {
+          "exists": true,
+          "size_bytes": 12058,
+          "sha256": "df24869ced8c8cc1cc6fa06670a3212c6cdf324174d1785e1e058a1a02fd859d"
+        },
+        "outputs\\forecast_backtest_karnataka.csv": {
+          "exists": true,
+          "size_bytes": 683,
+          "sha256": "bb59c9828cf765ad47b3db8cbebfbc2166343ebb15ab0bf4493270e1e956f931"
+        }
+      },
+      "metrics": {
+        "single_series_assumption": true,
+        "state_backtest_mape_pct": 6.74,
+        "ets_baseline_mape_pct": 5.25,
+        "fy30_baseline_total_ev": 1891993
+      }
+    },
+    "08_requirements_karnataka": {
+      "ran_at": "2026-12-10T07:40:46.502581+00:00",
+      "inputs": [
+        "data\\processed\\karnataka\\ka_district_scored.parquet",
+        "data\\processed\\karnataka\\ka_forecast_fy30.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\karnataka\\ka_requirements_fy30.parquet": {
+          "exists": true,
+          "size_bytes": 13653,
+          "sha256": "f34024dae6365bdc65b302ecb31a72ca8e6ac11c8c9c0e1f4d4b4fb415c108d0"
+        },
+        "data\\processed\\karnataka\\ka_district_scored.parquet": {
+          "exists": true,
+          "size_bytes": 299423,
+          "sha256": "e040ecc472aa79a041278743c95073455ce649dfbba3e09c1df76dc061209791"
+        },
+        "data\\processed\\karnataka\\ka_district_scored.geojson": {
+          "exists": true,
+          "size_bytes": 318258,
+          "sha256": "dd05a80049e4951cd6858fd1c6e8d9f7f76048f9875f897b9fe2b999d6d3a4c7"
+        },
+        "outputs\\tornado_sensitivity_karnataka.png": {
+          "exists": true,
+          "size_bytes": 44533,
+          "sha256": "7fbf91f249bb4c94e69e1e3f98af54dc80645d3cf7d1d18cce5bc8041fdf745a"
+        }
+      },
+      "metrics": {
+        "baseline_additional_chargers_norm2022": 55902
+      }
+    },
+    "09_site_optimiser_karnataka_state": {
+      "ran_at": "2026-12-10T07:40:53.708106+00:00",
+      "inputs": [
+        "data\\processed\\karnataka\\ka_district_scored.parquet",
+        "data\\processed\\karnataka\\h3_urban_cells_karnataka.parquet",
+        "data\\processed\\karnataka\\candidate_sites_karnataka.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\karnataka\\ka_mclp_sites.parquet": {
+          "exists": true,
+          "size_bytes": 22099,
+          "sha256": "426257ca245d2ec30b6fade656b0253b3699a66c36f3f682f595f882564d3db3"
+        },
+        "data\\processed\\karnataka\\ka_mclp_sites.geojson": {
+          "exists": true,
+          "size_bytes": 24847,
+          "sha256": "475b1f779394847cca535f3cb20b4a8aea64f1e643caf624a8c526b06052ba0b"
+        },
+        "outputs\\sites_karnataka_state.csv": {
+          "exists": true,
+          "size_bytes": 7952,
+          "sha256": "bc22ee28009dfb15b5eca60fb456ee9238c73e39e239d53f137f0045ef3d7a08"
+        },
+        "outputs\\sites_karnataka_state.xlsx": {
+          "exists": true,
+          "size_bytes": 9775,
+          "sha256": "41621ccaa0d1cf79b0130ac67ebfc691955a83d618abde667998aaf2b7a7c717"
+        }
+      },
+      "metrics": {
+        "state": "karnataka",
+        "level": "state",
+        "budget": 35,
+        "selected_sites": 35,
+        "solver": "SciPy-HiGHS-MILP",
+        "service_radius_km": 2.5,
+        "ilp_covered_pct": 9.22,
+        "greedy_covered_pct": 9.22,
+        "pmedian_covered_pct": 6.34,
+        "ilp_gain_over_greedy_pct": 0.0,
+        "ilp_runtime_s": 0.095,
+        "greedy_runtime_s": 0.167
+      }
+    },
+    "10_validation": {
+      "ran_at": "2026-12-10T08:00:41.482407+00:00",
+      "inputs": [],
+      "outputs": {
+        "docs\\VALIDATION.md": {
+          "exists": true,
+          "size_bytes": 8059,
+          "sha256": "fee93ecc5ee032a06fda9b070aba37f3c0704a185f666df018e11caafb481158"
+        },
+        "data\\interim\\spotcheck.csv": {
+          "exists": true,
+          "size_bytes": 6537,
+          "sha256": "ef65ade7eda73435ac0a6c81cdb867ec7e3d4031326649895d84a11747bdfeb5"
+        }
+      },
+      "metrics": {
+        "spotcheck_rows": 40,
+        "ka_transfer_ready": true
+      }
+    },
+    "09_site_optimiser_maharashtra_city_pune": {
+      "ran_at": "2026-12-09T16:44:02.731830+00:00",
+      "inputs": [
+        "data\\processed\\mh_district_scored.parquet",
+        "data\\processed\\h3_urban_cells_maharashtra.parquet",
+        "data\\processed\\candidate_sites_maharashtra.parquet"
+      ],
+      "outputs": {
+        "data\\processed\\mh_mclp_sites.parquet": {
+          "exists": true,
+          "size_bytes": 18431,
+          "sha256": "7159aded7af1ef663841fa5168d8efca40f22a46312f5d09e5ea9624e5edcccf"
+        },
+        "data\\processed\\mh_mclp_sites.geojson": {
+          "exists": true,
+          "size_bytes": 3630,
+          "sha256": "3b2794f7d83105705a3933a21bbfa6ed804c49cc1ca74ac60c30aa07e71728fe"
+        },
+        "outputs\\sites_maharashtra_city_pune.csv": {
+          "exists": true,
+          "size_bytes": 1308,
+          "sha256": "1ec11e2c7d10310437e5eb57d73059559b84f2a7b34a7a7a85d8d811972df801"
+        },
+        "outputs\\sites_maharashtra_city_pune.xlsx": {
+          "exists": true,
+          "size_bytes": 5719,
+          "sha256": "9ee9d37310b13b2128dc9709cd910d166feac546dd0af1d474c2caf3a0d1a552"
+        }
+      },
+      "metrics": {
+        "state": "maharashtra",
+        "level": "city",
+        "budget": 10,
+        "selected_sites": 5,
+        "solver": "SciPy-HiGHS-MILP",
+        "service_radius_km": 2.5,
+        "ilp_covered_pct": 2.5,
+        "greedy_covered_pct": 2.5,
+        "pmedian_covered_pct": 2.5,
+        "ilp_gain_over_greedy_pct": 0.0,
+        "ilp_runtime_s": 0.105,
+        "greedy_runtime_s": 0.003
+      }
+    }
+  },
+  "updated_at": "2026-12-10T08:00:41.482389+00:00"
+}

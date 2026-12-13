@@ -1,0 +1,31 @@
+# Pinned Runtime Dependencies (see requirements.lock for full freeze)
+# Core Data & GIS
+numpy==2.5.2
+pandas==3.0.5
+geopandas==1.2.1
+shapely==2.2.0
+pyarrow==26.0.1
+pyproj==3.8.0
+pyogrio==0.13.0
+h3==4.5.0
+RapidFuzz==3.14.7
+networkx==3.7
+
+# Modelling & Optimisation (in-process SciPy HiGHS MILP; avoids PuLP version drift)
+scikit-learn==1.9.1
+scipy==1.18.1
+
+# Backend API & Exports
+fastapi==0.165.2
+starlette==1.10.0
+uvicorn==0.55.0
+pydantic==2.14.4
+PyYAML==6.0.3
+requests==2.34.2
+pdfplumber==0.11.10
+openpyxl==3.1.5
+matplotlib==3.11.1
+python-pptx>=1.0.0
+
+# Testing
+httpx==0.28.1

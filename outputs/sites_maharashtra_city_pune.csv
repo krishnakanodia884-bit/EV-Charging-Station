@@ -1,0 +1,6 @@
+rank,candidate_id,site_name,site_category,district,latitude,longitude,h3_res8,covered_pcde_demand,covered_demand_share_pct,nearest_substation_km,grid_readiness_score,dist_to_existing_charger_km,recommended_fast_chargers,data_origin,grid_origin,solver,optimised_at
+1,cand_h3_88608e271dfffff,Pune Bus Depot (fffff),bus_depot,Pune,18.57075,74.06882,88608e271dfffff,1029.2,1.15,0.22,99.2,5.04,4,modelled,synthetic,SciPy-HiGHS-MILP,2026-12-09T16:43:57.749933+00:00
+2,cand_h3_88608e25c9fffff,Pune Public Fuel Outlet (fffff),public_fuel_outlet,Pune,18.60421,74.0156,88608e25c9fffff,1023.8,1.14,0.0,100.0,0.61,2,modelled,synthetic,SciPy-HiGHS-MILP,2026-12-09T16:43:57.749933+00:00
+3,cand_h3_88608e2435fffff,Pune Railway Metro Station (fffff),railway_metro_station,Pune,18.59682,74.01146,88608e2435fffff,78.5,0.09,0.92,96.8,0.69,2,modelled,synthetic,SciPy-HiGHS-MILP,2026-12-09T16:43:57.749933+00:00
+4,cand_h3_88608e2427fffff,Pune Railway Metro Station (fffff),railway_metro_station,Pune,18.6046,74.02382,88608e2427fffff,54.2,0.06,0.87,97.0,0.76,2,modelled,synthetic,SciPy-HiGHS-MILP,2026-12-09T16:43:57.749933+00:00
+5,cand_h3_88608e25cbfffff,Pune Bus Depot (fffff),bus_depot,Pune,18.60382,74.00739,88608e25cbfffff,54.2,0.06,0.87,97.0,1.13,4,modelled,synthetic,SciPy-HiGHS-MILP,2026-12-09T16:43:57.749933+00:00

@@ -1,0 +1,12 @@
+{
+  "state": "karnataka",
+  "raw_records": 6234,
+  "master_stations": 4158,
+  "multi_member_clusters": 931,
+  "sampled_clusters": 100,
+  "mixed_operator_clusters": 2,
+  "clusters_gt_4_members": 123,
+  "weak_text_distance_only_edges": 0,
+  "total_merged_edges": 10996,
+  "audit_csv": "outputs/merge_audit_karnataka.csv"
+}

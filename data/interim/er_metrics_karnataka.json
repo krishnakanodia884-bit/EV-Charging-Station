@@ -1,0 +1,28 @@
+{
+  "classifier": "LogisticRegression",
+  "n_total_pairs": 14283,
+  "n_train_pairs": 9712,
+  "n_test_pairs": 4571,
+  "positive_rate": 0.9028,
+  "precision": 0.9985,
+  "recall": 0.9998,
+  "f1": 0.9992,
+  "feature_cols": [
+    "dist_m",
+    "name_token_set",
+    "name_jaro_winkler",
+    "op_token_set",
+    "op_jaro_winkler",
+    "blended_sim"
+  ],
+  "label_status": "provisional_rule_seeded",
+  "tata_recall": {
+    "tata_total_public": 103,
+    "matched": 48,
+    "recall_pct": 46.6,
+    "radius_m": 150.0
+  },
+  "raw_records": 6234,
+  "merged_stations": 4158,
+  "multi_source_corroborated": 6
+}
