@@ -126,7 +126,7 @@ def get_h3_coverage(
     norm: Literal["2022", "2024"] = "2024",
     state: Literal["maharashtra", "karnataka"] = "maharashtra",
 ) -> dict[str, Any]:
-    features = STORE.get_state(state).h3_geojson.get("features", [])
+    features = STORE.get_h3_geojson(state).get("features", [])
     cov_field = "covered_2024_1km" if norm == "2024" else "covered_2022_3km"
     filtered = []
     for feat in features:

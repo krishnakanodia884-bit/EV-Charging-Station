@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -79,12 +80,6 @@ class DataStore:
             chg = gpd.read_parquet(chg_path).to_crs("EPSG:4326")
             bundle.chargers_geojson = json.loads(chg.to_json())
 
-        h3_path = base_dir / f"h3_urban_cells_{state_key}.parquet"
-        if h3_path.exists():
-            h3_gdf = gpd.read_parquet(h3_path).to_crs("EPSG:4326")
-            bundle.h3_df = pd.DataFrame(h3_gdf.drop(columns=["geometry"]))
-            bundle.h3_geojson = json.loads(h3_gdf.to_json())
-
         corr_gj_path = base_dir / f"{prefix}_corridor_gaps.geojson"
         if corr_gj_path.exists():
             bundle.corridors_geojson = json.loads(corr_gj_path.read_text(encoding="utf-8"))
@@ -154,6 +149,20 @@ class DataStore:
         man_path = PROCESSED_DIR / "_manifest.json"
         if man_path.exists():
             self.manifest = json.loads(man_path.read_text(encoding="utf-8"))
+        gc.collect()
+
+    def get_h3_geojson(self, state: str = "maharashtra") -> dict[str, Any]:
+        bundle = self.get_state(state)
+        if not bundle.h3_geojson.get("features"):
+            key = bundle.state_key
+            base_dir = PROCESSED_DIR if key == "maharashtra" else PROCESSED_DIR / key
+            h3_path = base_dir / f"h3_urban_cells_{key}.parquet"
+            if h3_path.exists():
+                h3_gdf = gpd.read_parquet(h3_path).to_crs("EPSG:4326")
+                bundle.h3_geojson = json.loads(h3_gdf.to_json())
+                del h3_gdf
+                gc.collect()
+        return bundle.h3_geojson
 
     def get_state(self, state: str = "maharashtra") -> StateBundle:
         key = state.strip().lower()

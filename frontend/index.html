@@ -635,8 +635,7 @@
               <div class="limit-pills" id="opt_limit_pills">
                 <button class="limit-pill" type="button" data-budget="10">Top 10</button>
                 <button class="limit-pill" type="button" data-budget="20">Top 20</button>
-                <button class="limit-pill active" type="button" data-budget="35">Top 35</button>
-                <button class="limit-pill" type="button" data-budget="150">All</button>
+                <button class="limit-pill active" type="button" data-budget="150">All</button>
               </div>
               <button id="run_opt_btn" class="btn-primary" type="button">Optimise</button>
             </div>
@@ -656,7 +655,7 @@
   <footer class="foot">
     <span>Data: VAHAN (58 RTOs, Observed) · OCM + OSM + MHI PDF (Observed) · PCDE &amp; Forecast (Modelled) · Grid Proxy (Synthetic)</span>
     <div class="foot-actions">
-      <a class="foot-btn" href="/docs/methodology" target="_blank">ⓘ Methodology</a>
+      <a id="meth_link" class="foot-btn" href="/docs/methodology" target="_blank">ⓘ Methodology</a>
       <button id="share_link_btn" class="foot-btn" type="button">↗ Copy scenario link</button>
       <button id="export_csv_btn" class="foot-btn" type="button">⬇ CSV</button>
       <button id="export_xlsx_btn" class="foot-btn" type="button">⬇ XLSX</button>
@@ -703,6 +702,13 @@
     };
 
     const urlParams = new URLSearchParams(window.location.search);
+    const CONFIGURED_API = "__BACKEND_URL__";
+    const API_BASE = (urlParams.get("api") || (CONFIGURED_API.startsWith("http") ? CONFIGURED_API : "")).replace(/\/+$/, "");
+    const apiUrl = (path) => `${API_BASE}${path}`;
+    if (API_BASE) {
+      const ml = document.getElementById("meth_link");
+      if (ml) ml.href = apiUrl("/docs/methodology");
+    }
     const VALID_SCENARIOS = new Set(["conservative", "baseline", "accelerated"]);
     let isOfflineMode = urlParams.get("demo") === "offline" || window.location.protocol === "file:";
     let currentTheme = "dark";
@@ -710,7 +716,7 @@
     let activeState = urlParams.get("state") === "karnataka" ? "karnataka" : "maharashtra";
     let activeScenario = VALID_SCENARIOS.has(urlParams.get("scenario")) ? urlParams.get("scenario") : "baseline";
     let rankLimit = "all";
-    let optBudget = 35;
+    let optBudget = 150;
     let sortedDistricts = [];
     let usingSvgFallback = false;
 
@@ -898,13 +904,13 @@
       if (!isOfflineMode) {
         try {
           const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 3500);
+          const timer = setTimeout(() => ctrl.abort(), API_BASE ? 9000 : 3500);
           const [distRes, chgRes, corrRes, siteRes, tataRes] = await Promise.all([
-            fetch(`/api/districts?${getWeightQuery()}`, { signal: ctrl.signal }),
-            fetch(`/api/chargers?state=${activeState}&limit=2000`, { signal: ctrl.signal }),
-            fetch(`/api/corridors?state=${activeState}`, { signal: ctrl.signal }),
-            fetch(`/api/sites?state=${activeState}`, { signal: ctrl.signal }),
-            fetch(`/api/tata-overlay?state=${activeState}`, { signal: ctrl.signal }),
+            fetch(apiUrl(`/api/districts?${getWeightQuery()}`), { signal: ctrl.signal }),
+            fetch(apiUrl(`/api/chargers?state=${activeState}&limit=2000`), { signal: ctrl.signal }),
+            fetch(apiUrl(`/api/corridors?state=${activeState}`), { signal: ctrl.signal }),
+            fetch(apiUrl(`/api/sites?state=${activeState}`), { signal: ctrl.signal }),
+            fetch(apiUrl(`/api/tata-overlay?state=${activeState}`), { signal: ctrl.signal }),
           ]);
           clearTimeout(timer);
           if (!distRes.ok) throw new Error(`HTTP ${distRes.status}`);
@@ -1410,7 +1416,7 @@
       syncShareUrl();
       updateWeightReadouts();
       if (isOfflineMode && offlineBundle) cachedDistricts = scoreDistrictsClientSide(getOfflineStateSlice().districts);
-      else cachedDistricts = await (await fetch(`/api/districts?${getWeightQuery()}`)).json();
+      else cachedDistricts = await (await fetch(apiUrl(`/api/districts?${getWeightQuery()}`))).json();
       updateDashboard();
       if (usingSvgFallback) renderSvgFallbackMap();
       else if (map && map.getSource("districts")) map.getSource("districts").setData(cachedDistricts);
@@ -1511,7 +1517,7 @@
 
     els.h3Toggle.addEventListener("change", async () => {
       if (els.h3Toggle.checked && !cachedH3 && !isOfflineMode) {
-        cachedH3 = await (await fetch(`/api/h3?state=${activeState}&norm=${els.norm.value}`)).json();
+        cachedH3 = await (await fetch(apiUrl(`/api/h3?state=${activeState}&norm=${els.norm.value}`))).json();
         renderLayers();
       }
       if (map && map.getLayer("h3-fill")) map.setLayoutProperty("h3-fill", "visibility", els.h3Toggle.checked ? "visible" : "none");
@@ -1572,7 +1578,7 @@
             radius: level === "corridor" ? "12.5" : "2.5",
             ...(areaId ? { id: areaId } : {}),
           });
-          const res = await fetch(`/api/sites?${q}`);
+          const res = await fetch(apiUrl(`/api/sites?${q}`));
           if (res.ok) cachedSites = (await res.json()).geojson;
         }
         renderSitesTable();
@@ -1589,23 +1595,36 @@
       b.addEventListener("click", () => {
         document.querySelectorAll("#opt_limit_pills .limit-pill").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
-        optBudget = Number(b.dataset.budget) || 35;
+        optBudget = Number(b.dataset.budget) || 150;
         runSiteOptimiser();
       });
     });
 
     document.getElementById("run_opt_btn").addEventListener("click", runSiteOptimiser);
 
-    document.getElementById("export_csv_btn").addEventListener("click", () => {
-      if (!isOfflineMode) { window.location.href = `/api/export/csv?${getWeightQuery()}`; return; }
-      const rows = cachedDistricts.features.map((f) => f.properties);
+    function downloadOfflineCsv() {
+      const prefix = activeState === "karnataka" ? "ka" : "mh";
+      const rows = (cachedDistricts?.features || []).map((f) => f.properties);
       const keys = Object.keys(rows[0] || {});
       const csv = [keys.join(","), ...rows.map((r) => keys.map((k) => JSON.stringify(r[k] ?? "")).join(","))].join("\n");
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "mh_ev_infra_offline.csv"; a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = `${prefix}_ev_infra_offline.csv`; a.click();
+    }
+    document.getElementById("export_csv_btn").addEventListener("click", () => {
+      if (!isOfflineMode) { window.location.href = apiUrl(`/api/export/csv?${getWeightQuery()}`); return; }
+      downloadOfflineCsv();
     });
-    document.getElementById("export_xlsx_btn").addEventListener("click", () => { if (!isOfflineMode) window.location.href = `/api/export/xlsx?${getWeightQuery()}`; });
-    document.getElementById("export_gj_btn").addEventListener("click", () => { if (!isOfflineMode) window.location.href = `/api/export/geojson?${getWeightQuery()}`; });
-    document.getElementById("export_pdf_btn").addEventListener("click", () => { if (!isOfflineMode) window.location.href = `/api/export/report.pdf?state=${activeState}&norm=${els.norm.value}&scenario=${activeScenario}`; else window.print(); });
+    document.getElementById("export_xlsx_btn").addEventListener("click", () => {
+      if (!isOfflineMode) { window.location.href = apiUrl(`/api/export/xlsx?${getWeightQuery()}`); return; }
+      downloadOfflineCsv();
+      document.getElementById("share_status").textContent = "Snapshot mode: downloaded CSV (XLSX requires backend)";
+    });
+    document.getElementById("export_gj_btn").addEventListener("click", () => {
+      if (!isOfflineMode) { window.location.href = apiUrl(`/api/export/geojson?${getWeightQuery()}`); return; }
+      const prefix = activeState === "karnataka" ? "ka" : "mh";
+      const gj = JSON.stringify(cachedDistricts || { type: "FeatureCollection", features: [] });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([gj], { type: "application/geo+json" })); a.download = `${prefix}_ev_infra_offline.geojson`; a.click();
+    });
+    document.getElementById("export_pdf_btn").addEventListener("click", () => { if (!isOfflineMode) window.location.href = apiUrl(`/api/export/report.pdf?state=${activeState}&norm=${els.norm.value}&scenario=${activeScenario}`); else window.print(); });
 
     syncShareUrl();
     boot();

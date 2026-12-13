@@ -46,9 +46,8 @@ def get_sites(
 
 
 def warm_sites_cache() -> None:
-    """Pre-warm optimiser datasets and common Top 10 / 20 / All state presets."""
+    """Pre-warm primary Maharashtra optimiser presets (Karnataka loads lazily on demand to save RAM)."""
     opt_mod = importlib.import_module("pipeline.09_site_optimiser")
-    for st in ("maharashtra", "karnataka"):
-        opt_mod._load_optimiser_inputs(st)
+    opt_mod._load_optimiser_inputs("maharashtra")
     for b in (10, 20, 150):
         get_sites(state="maharashtra", level="state", id=None, budget=b, radius=2.5)

@@ -3,8 +3,8 @@ services:
     name: ev-infra-map-india
     runtime: docker
     dockerfilePath: ./Dockerfile
-    # Use a plan with >= 1 GB RAM (geopandas + scipy MILP + MH/KA GeoJSONs in memory)
-    plan: standard
+    # Use free for $0 testing, or starter/standard for always-on + 2 GB RAM
+    plan: free
     healthCheckPath: /api/health
     envVars:
       - key: APP_ENV
